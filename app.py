@@ -45,29 +45,80 @@ def format_month_de(ym: str) -> str:
     return f"{MONTH_NAMES_DE.get(month, month)} {year}"
 
 # ==========================================
-# 2. DESIGN: DUNKELTÜRKIS, WEISSE SCHRIFT, LOTUS-MUSTER & 3D-BUDDHAHAND
+# 2. HINTERGRUND-GRAFIKEN (BASE64-SVG OHNE MARKDOWN-CODEBLOCK-FEHLER)
 # ==========================================
-# Zartes Lotus-/Mandala-Muster als SVG-Data-URI für den Hintergrund
-LOTUS_PATTERN_SVG = (
-    "data:image/svg+xml;utf8,"
-    "<svg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'>"
-    "<g fill='none' stroke='%23D4AF37' stroke-width='0.65' stroke-opacity='0.13'>"
-    "<circle cx='42' cy='42' r='34'/>"
-    "<circle cx='42' cy='42' r='16'/>"
-    "<path d='M42 8 C50 24 50 34 42 42 C34 34 34 24 42 8 Z'/>"
-    "<path d='M42 76 C50 60 50 50 42 42 C34 50 34 60 42 76 Z'/>"
-    "<path d='M8 42 C24 34 34 34 42 42 C34 50 24 50 8 42 Z'/>"
-    "<path d='M76 42 C60 34 50 34 42 42 C50 50 60 50 76 42 Z'/>"
-    "<path d='M18 18 C31 24 37 30 42 42 C30 37 24 31 18 18 Z'/>"
-    "<path d='M66 18 C53 24 47 30 42 42 C54 37 60 31 66 18 Z'/>"
-    "<path d='M18 66 C31 60 37 54 42 42 C30 47 24 53 18 66 Z'/>"
-    "<path d='M66 66 C53 60 47 54 42 42 C54 47 60 53 66 66 Z'/>"
-    "<circle cx='0' cy='0' r='8'/><circle cx='84' cy='0' r='8'/>"
-    "<circle cx='0' cy='84' r='8'/><circle cx='84' cy='84' r='8'/>"
-    "</g></svg>"
-)
+LOTUS_SVG_RAW = """<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88">
+<g fill="none" stroke="#D4AF37" stroke-width="0.7" stroke-opacity="0.14">
+<circle cx="44" cy="44" r="35"/>
+<circle cx="44" cy="44" r="17"/>
+<path d="M44 9 C52 25 52 35 44 44 C36 35 36 25 44 9 Z"/>
+<path d="M44 79 C52 63 52 53 44 44 C36 53 36 63 44 79 Z"/>
+<path d="M9 44 C25 36 35 36 44 44 C35 52 25 52 9 44 Z"/>
+<path d="M79 44 C63 36 53 36 44 44 C53 52 63 52 79 44 Z"/>
+<path d="M19 19 C32 25 38 31 44 44 C31 38 25 32 19 19 Z"/>
+<path d="M69 19 C56 25 50 31 44 44 C57 38 63 32 69 19 Z"/>
+<path d="M19 69 C32 63 38 57 44 44 C31 50 25 56 19 69 Z"/>
+<path d="M69 69 C56 63 50 57 44 44 C57 50 63 56 69 69 Z"/>
+<circle cx="0" cy="0" r="9"/><circle cx="88" cy="0" r="9"/>
+<circle cx="0" cy="88" r="9"/><circle cx="88" cy="88" r="9"/>
+</g></svg>"""
 
-st.markdown(f"""
+BUDDHA_HAND_SVG_RAW = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 460">
+<defs>
+<filter id="shadow3d" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#011413" flood-opacity="0.75"/>
+  <feDropShadow dx="0" dy="-2" stdDeviation="6" flood-color="#FFE89E" flood-opacity="0.28"/>
+</filter>
+<linearGradient id="gold3D" x1="12%" y1="5%" x2="88%" y2="95%">
+  <stop offset="0%" stop-color="#FFF7C8"/>
+  <stop offset="28%" stop-color="#F5CF6B"/>
+  <stop offset="65%" stop-color="#C99628"/>
+  <stop offset="100%" stop-color="#6E4907"/>
+</linearGradient>
+<linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+  <stop offset="50%" stop-color="#FFE89C" stop-opacity="0.4"/>
+  <stop offset="100%" stop-color="#8C6210" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="palm3D" cx="46%" cy="52%" r="52%">
+  <stop offset="0%" stop-color="#FFF0B0"/>
+  <stop offset="55%" stop-color="#D4A338"/>
+  <stop offset="100%" stop-color="#754E08"/>
+</radialGradient>
+</defs>
+<g filter="url(#shadow3d)" opacity="0.34">
+  <!-- Mandala Aura-Ringe -->
+  <circle cx="170" cy="205" r="132" fill="none" stroke="url(#gold3D)" stroke-width="2" stroke-dasharray="6 6" opacity="0.75"/>
+  <circle cx="170" cy="205" r="116" fill="none" stroke="url(#gold3D)" stroke-width="1.3" opacity="0.55"/>
+  <!-- Finger (Abhaya Mudra, plastisch schattiert) -->
+  <path d="M114 215 C110 170 112 138 120 130 C127 124 134 134 135 166 L137 215 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.3"/>
+  <path d="M135 210 C133 152 136 106 145 98 C153 91 160 106 160 152 L160 210 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.3"/>
+  <path d="M158 208 C158 140 163 88 172 81 C181 76 187 93 186 146 L184 208 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.3"/>
+  <path d="M183 212 C186 155 191 112 200 105 C208 100 213 117 209 162 L204 216 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.3"/>
+  <!-- Handfläche, Daumen & Handgelenk -->
+  <path d="M112 212 C108 260 123 300 145 319 L145 358 L197 358 L197 319 C221 298 238 258 242 216 C245 191 238 174 228 174 C218 174 211 194 206 222 C203 210 123 206 112 212 Z" fill="url(#palm3D)" stroke="#5E3E05" stroke-width="1.5"/>
+  <!-- 3D Glanzlichter -->
+  <path d="M121 135 L121 200 M146 104 L146 198 M172 88 L172 198 M199 111 L195 202" stroke="url(#goldEdge)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M229 180 C235 192 232 222 220 250" fill="none" stroke="url(#goldEdge)" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Lebenslinien & Dharma-Lotus in der Handinnenfläche -->
+  <path d="M136 254 Q170 238 204 258" fill="none" stroke="#6E4907" stroke-width="1.8" opacity="0.8"/>
+  <path d="M142 274 Q172 264 198 285" fill="none" stroke="#6E4907" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="170" cy="260" r="18" fill="none" stroke="#FFF6C4" stroke-width="1.8" opacity="0.9"/>
+  <circle cx="170" cy="260" r="5.5" fill="#FFF6C4" opacity="0.95"/>
+  <path d="M170 236 L170 284 M146 260 L194 260 M153 243 L187 277 M187 243 L153 277" stroke="#FFF6C4" stroke-width="1.2" opacity="0.75"/>
+  <!-- 3D Lotusblüten-Sockel -->
+  <path d="M170 338 C154 360 152 384 170 402 C188 384 186 360 170 338 Z" fill="url(#gold3D)" stroke="#543704" stroke-width="1.3"/>
+  <path d="M142 346 C120 362 120 386 152 399 C148 380 148 362 142 346 Z" fill="url(#gold3D)" stroke="#543704" stroke-width="1.3"/>
+  <path d="M198 346 C220 362 220 386 188 399 C192 380 192 362 198 346 Z" fill="url(#gold3D)" stroke="#543704" stroke-width="1.3"/>
+  <path d="M118 362 C94 375 100 396 140 401 C126 386 122 375 118 362 Z" fill="url(#gold3D)" stroke="#543704" stroke-width="1.3"/>
+  <path d="M222 362 C246 375 240 396 200 401 C214 386 218 375 222 362 Z" fill="url(#gold3D)" stroke="#543704" stroke-width="1.3"/>
+</g>
+</svg>"""
+
+LOTUS_B64 = base64.b64encode(LOTUS_SVG_RAW.encode("utf-8")).decode("utf-8")
+BUDDHA_B64 = base64.b64encode(BUDDHA_HAND_SVG_RAW.encode("utf-8")).decode("utf-8")
+
+css_styles = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;600;700&display=swap');
 
@@ -76,44 +127,42 @@ html, body, [class*="css"], .stMarkdown, p, span, label, div {{
     color: #FFFFFF;
 }}
 
-/* Dunkeltürkiser Hintergrund mit zartem Lotus-Muster */
+/* Streamlit-Systemleiste oben unsichtbar machen, damit sie nichts abschneidet */
+header[data-testid="stHeader"] {{
+    background: transparent !important;
+    height: 1.4rem !important;
+    min-height: 1.4rem !important;
+}}
+div[data-testid="stDecoration"] {{
+    display: none !important;
+}}
+
+/* Dunkeltürkiser Hintergrund + 3D-Buddha-Hand + zartes Lotus-Muster */
 .stApp {{
-    background-color: #083A37;
+    background-color: #073633;
     background-image:
-        url("{LOTUS_PATTERN_SVG}"),
-        radial-gradient(circle at 50% 28%, #12635E 0%, #0A4440 55%, #052624 100%);
-    background-repeat: repeat, no-repeat;
-    background-attachment: fixed, fixed;
+        url("data:image/svg+xml;base64,{BUDDHA_B64}"),
+        url("data:image/svg+xml;base64,{LOTUS_B64}"),
+        radial-gradient(circle at 50% 35%, #115E59 0%, #093E3B 58%, #042220 100%);
+    background-repeat: no-repeat, repeat, no-repeat;
+    background-position: center 56%, top left, center center;
+    background-size: 330px auto, 88px 88px, cover;
+    background-attachment: fixed, fixed, fixed;
     color: #FFFFFF !important;
 }}
 
-/* 3D Goldene Buddha-Hand im Hintergrund */
-.buddha-bg-wrap {{
-    position: fixed;
-    top: 54%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 350px;
-    height: 460px;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.24;
-    filter: drop-shadow(0 18px 28px rgba(0, 12, 11, 0.85))
-            drop-shadow(0 -3px 10px rgba(255, 223, 120, 0.28));
-}}
-
-/* Vordergrund-Container für Smartphone */
+/* Vordergrund-Container mit genügend Abstand oben, damit nichts abgeschnitten wird */
 .block-container {{
     position: relative;
     z-index: 1;
     max-width: 480px !important;
-    padding-top: 1.1rem !important;
+    padding-top: 2.6rem !important;
     padding-bottom: 4rem !important;
     padding-left: 1rem !important;
     padding-right: 1rem !important;
 }}
 
-/* HEADER: GoodVibe links + Wort-Navigation rechts auf exakt einer Höhe (auch Mobil) */
+/* HEADER: GoodVibe links + Wort-Navigation rechts auf einer Höhe */
 div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) {{
     display: flex !important;
     flex-direction: row !important;
@@ -121,7 +170,8 @@ div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) {{
     align-items: center !important;
     justify-content: space-between !important;
     border-bottom: 1.5px solid #D4AF37;
-    padding-bottom: 10px;
+    padding-top: 4px;
+    padding-bottom: 12px;
     margin-bottom: 18px;
     gap: 6px !important;
 }}
@@ -134,14 +184,15 @@ div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) > div[data-testid="colu
 
 .goodvibe-logo {{
     font-family: 'Playfair Display', serif;
-    font-size: 1.65rem;
+    font-size: 1.62rem;
     font-weight: 700;
-    background: linear-gradient(180deg, #FFF2B2 0%, #E5C158 55%, #B8860B 100%);
+    background: linear-gradient(180deg, #FFF4BD 0%, #E7C35A 55%, #B8860B 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     letter-spacing: 0.5px;
     white-space: nowrap;
-    line-height: 1.1;
+    line-height: 1.25;
+    padding-top: 2px;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
 }}
 
@@ -152,47 +203,45 @@ div[role="radiogroup"] {{
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap: 4px !important;
+    gap: 5px !important;
     background: transparent !important;
     border: none !important;
     padding: 0 !important;
     margin: 0 !important;
 }}
 div[role="radiogroup"] > label {{
-    background: rgba(6, 40, 38, 0.65) !important;
-    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+    background: rgba(5, 34, 32, 0.72) !important;
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
     border-radius: 8px !important;
     padding: 5px 9px !important;
     margin: 0 !important;
     cursor: pointer !important;
     transition: all 0.2s ease;
 }}
-/* Radio-Punkt ausblenden */
 div[role="radiogroup"] > label > div:first-child {{
     display: none !important;
 }}
 div[role="radiogroup"] > label p {{
     font-size: 0.78rem !important;
     font-weight: 700 !important;
-    color: #DCECEB !important;
+    color: #E2F2F1 !important;
     margin: 0 !important;
     white-space: nowrap !important;
 }}
-/* Aktiver Layer rechts golden umrahmt / hervorgehoben */
 div[role="radiogroup"] > label:has(input:checked) {{
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.32) 0%, rgba(184, 134, 11, 0.18) 100%) !important;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.36) 0%, rgba(184, 134, 11, 0.2) 100%) !important;
     border: 1.5px solid #F3D078 !important;
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.38);
 }}
 div[role="radiogroup"] > label:has(input:checked) p {{
-    color: #FFF6D6 !important;
+    color: #FFF8DC !important;
 }}
 
-/* Glaskarten in Dunkeltürkis mit Goldrahmen */
+/* Leicht transparente Glaskarten, damit die 3D-Buddha-Hand sanft durchscheint */
 .gold-card {{
-    background: rgba(6, 41, 39, 0.82);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(6, 40, 38, 0.74);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     border: 1.8px solid #D4AF37;
     border-radius: 16px;
     padding: 18px 16px;
@@ -219,7 +268,7 @@ div[role="radiogroup"] > label:has(input:checked) p {{
     line-height: 1.55;
     color: #FFE8A3 !important;
     font-weight: 600;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }}
 
 /* Abschnitts-Überschriften in Weiß mit goldenem Unterstrich */
@@ -238,8 +287,8 @@ div[role="radiogroup"] > label:has(input:checked) p {{
 div[data-baseweb="input"] > div,
 div[data-baseweb="textarea"] > div,
 div[data-baseweb="base-input"] {{
-    background-color: rgba(4, 29, 27, 0.9) !important;
-    border: 1.2px solid rgba(212, 175, 55, 0.6) !important;
+    background-color: rgba(4, 28, 26, 0.88) !important;
+    border: 1.2px solid rgba(212, 175, 55, 0.65) !important;
     border-radius: 10px !important;
     color: #FFFFFF !important;
 }}
@@ -249,10 +298,9 @@ input, textarea {{
     caret-color: #F3D078 !important;
 }}
 input::placeholder, textarea::placeholder {{
-    color: rgba(255, 255, 255, 0.5) !important;
-    -webkit-text-fill-color: rgba(255, 255, 255, 0.5) !important;
+    color: rgba(255, 255, 255, 0.52) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.52) !important;
 }}
-/* Labels über Eingabefeldern weiß */
 div[data-testid="stWidgetLabel"] p,
 label p,
 .stTextInput label, .stTextArea label, .stNumberInput label {{
@@ -260,18 +308,17 @@ label p,
     font-weight: 600 !important;
 }}
 
-/* NumberInput Plus/Minus Buttons */
 div[data-testid="stNumberInput"] button {{
     background-color: rgba(13, 74, 70, 0.9) !important;
     color: #FFFFFF !important;
     border-color: rgba(212, 175, 55, 0.5) !important;
 }}
 
-/* Expander & Formulare */
+/* Expander & Formulare leicht transparent */
 div[data-testid="stExpander"],
 div[data-testid="stForm"] {{
-    background: rgba(6, 41, 39, 0.78) !important;
-    backdrop-filter: blur(5px);
+    background: rgba(6, 40, 38, 0.72) !important;
+    backdrop-filter: blur(4px);
     border: 1.5px solid rgba(212, 175, 55, 0.65) !important;
     border-radius: 14px !important;
     color: #FFFFFF !important;
@@ -284,21 +331,20 @@ div[data-testid="stExpander"] summary svg {{
     font-weight: 700 !important;
 }}
 
-/* Checkboxen rechts mit Goldakzent */
 div[data-testid="stCheckbox"] {{
     display: flex;
     justify-content: flex-end;
 }}
 
-/* Buttons: Dunkeltürkis-Gold mit klarer weißer Schrift */
+/* Buttons */
 .stButton > button,
 .stFormSubmitButton > button {{
     border: 1.5px solid #E5C158 !important;
     border-radius: 10px !important;
-    background: linear-gradient(135deg, #115E59 0%, #093B38 100%) !important;
+    background: linear-gradient(135deg, #115E59 0%, #083835 100%) !important;
     color: #FFFFFF !important;
     font-weight: 700 !important;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
 }}
 .stButton > button p,
 .stFormSubmitButton > button p {{
@@ -310,9 +356,9 @@ div[data-testid="stCheckbox"] {{
     box-shadow: 0 0 12px rgba(212, 175, 55, 0.55) !important;
 }}
 
-/* Info-, Warn- & Erfolgsboxen gut lesbar in Weiß */
+/* Hinweisboxen */
 div[data-testid="stAlert"] {{
-    background-color: rgba(7, 48, 45, 0.9) !important;
+    background-color: rgba(7, 46, 43, 0.82) !important;
     border: 1px solid #D4AF37 !important;
     color: #FFFFFF !important;
 }}
@@ -325,7 +371,7 @@ div[data-testid="stCaptionContainer"] p {{
 
 /* Anschaffungen Karten */
 .wish-selected {{
-    background: linear-gradient(135deg, rgba(64, 50, 12, 0.88) 0%, rgba(18, 68, 64, 0.92) 100%);
+    background: linear-gradient(135deg, rgba(64, 50, 12, 0.85) 0%, rgba(18, 68, 64, 0.88) 100%);
     border: 2.5px solid #FFD97D;
     border-radius: 14px;
     padding: 14px;
@@ -334,7 +380,7 @@ div[data-testid="stCaptionContainer"] p {{
     color: #FFFFFF !important;
 }}
 .wish-disabled {{
-    background: rgba(6, 32, 30, 0.55);
+    background: rgba(6, 32, 30, 0.52);
     border: 1.5px dashed rgba(255, 255, 255, 0.25);
     border-radius: 14px;
     padding: 14px;
@@ -343,7 +389,7 @@ div[data-testid="stCaptionContainer"] p {{
     color: #CFE0DF !important;
 }}
 .wish-active {{
-    background: rgba(6, 41, 39, 0.84);
+    background: rgba(6, 40, 38, 0.78);
     border: 1.5px solid #D4AF37;
     border-radius: 14px;
     padding: 14px;
@@ -372,68 +418,8 @@ div[data-testid="stCaptionContainer"] p {{
     text-shadow: 0 0 18px #FFD700, 0 0 32px #D4AF37;
 }}
 </style>
-
-<!-- 3D Goldene Buddha-Hand auf Lotusblüte als plastisches Hintergrund-Relief -->
-<div class="buddha-bg-wrap">
-<svg viewBox="0 0 300 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-        <linearGradient id="gold3D" x1="15%" y1="5%" x2="85%" y2="95%">
-            <stop offset="0%" stop-color="#FFF5C0"/>
-            <stop offset="28%" stop-color="#F0CA68"/>
-            <stop offset="62%" stop-color="#C89629"/>
-            <stop offset="100%" stop-color="#78510A"/>
-        </linearGradient>
-        <linearGradient id="goldHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-            <stop offset="50%" stop-color="#FFE999" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#9A6E14" stop-opacity="0.0"/>
-        </linearGradient>
-        <radialGradient id="palmDepth" cx="48%" cy="55%" r="50%">
-            <stop offset="0%" stop-color="#FFE89E"/>
-            <stop offset="60%" stop-color="#CFA035"/>
-            <stop offset="100%" stop-color="#7D550C"/>
-        </radialGradient>
-    </defs>
-
-    <!-- Zarter Heiligenschein / Mandala-Ring hinter der Hand -->
-    <circle cx="150" cy="185" r="118" fill="none" stroke="url(#gold3D)" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.7"/>
-    <circle cx="150" cy="185" r="104" fill="none" stroke="url(#gold3D)" stroke-width="1.2" opacity="0.5"/>
-
-    <!-- Handfläche & schlanke Buddha-Finger (Abhaya Mudra, 3D schattiert) -->
-    <!-- Kleiner Finger (links) -->
-    <path d="M98 195 C94 152 96 122 103 114 C110 108 116 118 117 148 L119 195 Z" fill="url(#gold3D)" stroke="#6B4707" stroke-width="1.2"/>
-    <!-- Ringfinger -->
-    <path d="M117 190 C115 135 118 92 126 84 C134 78 140 92 140 135 L140 190 Z" fill="url(#gold3D)" stroke="#6B4707" stroke-width="1.2"/>
-    <!-- Mittelfinger -->
-    <path d="M139 188 C139 125 143 74 152 68 C161 64 166 80 165 130 L163 188 Z" fill="url(#gold3D)" stroke="#6B4707" stroke-width="1.2"/>
-    <!-- Zeigefinger -->
-    <path d="M162 192 C165 138 170 96 178 90 C186 86 190 102 186 145 L182 196 Z" fill="url(#gold3D)" stroke="#6B4707" stroke-width="1.2"/>
-
-    <!-- Plastischer Handteller & Handgelenk -->
-    <path d="M96 192 C92 238 106 276 126 294 L126 332 L176 332 L176 294 C198 274 214 236 218 196 C221 172 214 156 205 156 C196 156 189 175 184 202 C182 190 106 186 96 192 Z"
-          fill="url(#palmDepth)" stroke="#6B4707" stroke-width="1.4"/>
-
-    <!-- 3D Lichtkanten auf den Fingern -->
-    <path d="M104 118 L104 182 M127 89 L127 180 M152 74 L152 180 M177 95 L174 184"
-          stroke="url(#goldHighlight)" stroke-width="2.5" stroke-linecap="round"/>
-
-    <!-- Lebenslinien & Dharma-Chakra / Lotus-Symbol in der Handmitte -->
-    <path d="M118 232 Q150 218 182 236" fill="none" stroke="#7A520B" stroke-width="1.6" opacity="0.75"/>
-    <path d="M124 252 Q152 242 176 262" fill="none" stroke="#7A520B" stroke-width="1.4" opacity="0.65"/>
-    <circle cx="150" cy="238" r="16" fill="none" stroke="#FFF4B8" stroke-width="1.6" opacity="0.85"/>
-    <circle cx="150" cy="238" r="5" fill="#FFF4B8" opacity="0.9"/>
-    <path d="M150 216 L150 260 M128 238 L172 238 M135 223 L165 253 M165 223 L135 253"
-          stroke="#FFF4B8" stroke-width="1.1" opacity="0.7"/>
-
-    <!-- 3D Lotusblüten-Sockel am Handgelenk -->
-    <path d="M150 315 C136 335 134 356 150 372 C166 356 164 335 150 315 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
-    <path d="M124 322 C104 336 104 358 134 370 C130 352 130 336 124 322 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
-    <path d="M176 322 C196 336 196 358 166 370 C170 352 170 336 176 322 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
-    <path d="M102 336 C80 348 86 368 122 372 C110 358 106 348 102 336 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
-    <path d="M198 336 C220 348 214 368 178 372 C190 358 194 348 198 336 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
-</svg>
-</div>
-""", unsafe_allow_html=True)
+"""
+st.markdown(css_styles, unsafe_allow_html=True)
 
 # ==========================================
 # 3. PASSWORTSCHUTZ & SCHLÜSSEL-PRÜFUNG
@@ -442,12 +428,13 @@ def check_password() -> bool:
     if st.session_state.get("authenticated"):
         return True
 
-    st.markdown("""
-    <div class="gold-card" style="text-align:center; margin-top: 2rem;">
-        <div class="goodvibe-logo" style="font-size:2.1rem; margin-bottom: 8px;">GoodVibe</div>
-        <div style="color:#FFFFFF; font-size:0.95rem;">Dein persönlicher Begleiter.<br>Bitte gib dein Passwort ein:</div>
-    </div>
-    """, unsafe_allow_html=True)
+    login_card = (
+        '<div class="gold-card" style="text-align:center; margin-top: 1.5rem;">'
+        '<div class="goodvibe-logo" style="font-size:2.1rem; margin-bottom: 8px;">GoodVibe</div>'
+        '<div style="color:#FFFFFF; font-size:0.95rem;">Dein persönlicher Begleiter.<br>Bitte gib dein Passwort ein:</div>'
+        '</div>'
+    )
+    st.markdown(login_card, unsafe_allow_html=True)
 
     secret_pwd = st.secrets.get("APP_PASSWORD", "")
     if not secret_pwd:
@@ -692,7 +679,6 @@ QUOTES = [
 ]
 
 def get_quote_of_the_day() -> tuple[int, str]:
-    # Startdatum: Heiligabend (24.12.2026), aktualisiert täglich um 00:00 Uhr deutscher Zeit
     anchor = date(2026, 12, 24)
     delta_days = (get_today() - anchor).days
     idx = delta_days % len(QUOTES)
@@ -886,11 +872,12 @@ evaluate_dog_health(data)
 clean_expired_wishlist_items(data)
 
 if st.session_state.get("trigger_sparkle"):
-    st.markdown("""
-    <div class="sparkle-banner">
-        <div class="sparkle-stars">✨🌟✨<br>💛✨💛</div>
-    </div>
-    """, unsafe_allow_html=True)
+    sparkle_html = (
+        '<div class="sparkle-banner">'
+        '<div class="sparkle-stars">✨🌟✨<br>💛✨💛</div>'
+        '</div>'
+    )
+    st.markdown(sparkle_html, unsafe_allow_html=True)
     st.session_state["trigger_sparkle"] = False
 
 # ==========================================
@@ -912,12 +899,13 @@ with col_nav:
 # ==========================================
 if layer == "Start":
     q_num, q_text = get_quote_of_the_day()
-    st.markdown(f"""
-    <div class="gold-card">
-        <div class="quote-label">Spruch des Tages #{q_num}</div>
-        <div class="quote-text">„{q_text}“</div>
-    </div>
-    """, unsafe_allow_html=True)
+    quote_html = (
+        f'<div class="gold-card">'
+        f'<div class="quote-label">Spruch des Tages #{q_num}</div>'
+        f'<div class="quote-text">„{q_text}“</div>'
+        f'</div>'
+    )
+    st.markdown(quote_html, unsafe_allow_html=True)
 
     st.markdown('<div class="gold-section-title">Meine Aufgaben & Notizen</div>', unsafe_allow_html=True)
 
@@ -997,184 +985,177 @@ elif layer == "Tagebuch":
 
     trick_choice = data["dog"].get("today_trick", "toy")
 
-    dog_html = f"""
-    <!DOCTYPE html>
-    <html>
-    <head>
-    <style>
-        body {{
-            margin: 0; padding: 0; background: transparent;
-            font-family: 'Quicksand', sans-serif;
-            display: flex; justify-content: center;
-        }}
-        .dog-stage {{
-            width: 100%; max-width: 450px; height: 185px;
-            background: linear-gradient(180deg, rgba(8, 52, 49, 0.92) 0%, rgba(5, 34, 32, 0.95) 100%);
-            border: 1.8px solid #D4AF37; border-radius: 18px;
-            position: relative; overflow: hidden;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            box-sizing: border-box;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-        }}
-        .status-text {{
-            font-size: 13px; font-weight: 700; color: #FFFFFF;
-            margin-top: 6px; text-align: center; padding: 0 12px;
-        }}
-        .sub-badge {{
-            font-size: 11px; color: #F3D078; margin-top: 3px; font-weight: 600;
-        }}
-        @keyframes wagFast {{
-            0%, 100% {{ transform: rotate(-22deg); }}
-            50% {{ transform: rotate(24deg); }}
-        }}
-        @keyframes happyBounce {{
-            0%, 100% {{ transform: translateY(0px); }}
-            50% {{ transform: translateY(-8px); }}
-        }}
-        @keyframes spinTail {{
-            0% {{ transform: rotate(0deg); }}
-            100% {{ transform: rotate(360deg); }}
-        }}
-        @keyframes standUp {{
-            0%, 100% {{ transform: translateY(0) rotate(0deg); }}
-            50% {{ transform: translateY(-10px) rotate(-12deg); }}
-        }}
-        @keyframes breatheSlow {{
-            0%, 100% {{ transform: scale(1); }}
-            50% {{ transform: scale(1.03); }}
-        }}
-        @keyframes munchBone {{
-            0%, 100% {{ transform: scale(1) rotate(0deg); }}
-            50% {{ transform: scale(0.85) rotate(-8deg); }}
-        }}
-        .tail-happy {{
-            transform-origin: 65px 72px;
-            animation: wagFast 0.28s infinite ease-in-out;
-        }}
-        .dog-bounce {{ animation: happyBounce 0.55s infinite ease-in-out; }}
-        .dog-chase {{ transform-origin: 100px 68px; animation: spinTail 1.3s infinite linear; }}
-        .dog-maennchen {{ transform-origin: 100px 90px; animation: standUp 1.1s infinite ease-in-out; }}
-        .dog-sleep {{ animation: breatheSlow 2.4s infinite ease-in-out; }}
-        .bone-anim {{ animation: munchBone 0.45s infinite ease-in-out; transform-origin: center; }}
-    </style>
-    </head>
-    <body>
-    <div class="dog-stage" id="stage">
-        <div id="scene-svg"></div>
-        <div class="status-text" id="caption"></div>
-        <div class="sub-badge" id="badge"></div>
-    </div>
+    dog_html = f"""<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {{
+    margin: 0; padding: 0; background: transparent;
+    font-family: 'Quicksand', sans-serif;
+    display: flex; justify-content: center;
+}}
+.dog-stage {{
+    width: 100%; max-width: 450px; height: 185px;
+    background: linear-gradient(180deg, rgba(8, 52, 49, 0.85) 0%, rgba(5, 34, 32, 0.88) 100%);
+    border: 1.8px solid #D4AF37; border-radius: 18px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    box-sizing: border-box;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}}
+.status-text {{
+    font-size: 13px; font-weight: 700; color: #FFFFFF;
+    margin-top: 6px; text-align: center; padding: 0 12px;
+}}
+.sub-badge {{
+    font-size: 11px; color: #F3D078; margin-top: 3px; font-weight: 600;
+}}
+@keyframes wagFast {{
+    0%, 100% {{ transform: rotate(-22deg); }}
+    50% {{ transform: rotate(24deg); }}
+}}
+@keyframes happyBounce {{
+    0%, 100% {{ transform: translateY(0px); }}
+    50% {{ transform: translateY(-8px); }}
+}}
+@keyframes spinTail {{
+    0% {{ transform: rotate(0deg); }}
+    100% {{ transform: rotate(360deg); }}
+}}
+@keyframes standUp {{
+    0%, 100% {{ transform: translateY(0) rotate(0deg); }}
+    50% {{ transform: translateY(-10px) rotate(-12deg); }}
+}}
+@keyframes breatheSlow {{
+    0%, 100% {{ transform: scale(1); }}
+    50% {{ transform: scale(1.03); }}
+}}
+@keyframes munchBone {{
+    0%, 100% {{ transform: scale(1) rotate(0deg); }}
+    50% {{ transform: scale(0.85) rotate(-8deg); }}
+}}
+.tail-happy {{ transform-origin: 65px 72px; animation: wagFast 0.28s infinite ease-in-out; }}
+.dog-bounce {{ animation: happyBounce 0.55s infinite ease-in-out; }}
+.dog-chase {{ transform-origin: 100px 68px; animation: spinTail 1.3s infinite linear; }}
+.dog-maennchen {{ transform-origin: 100px 90px; animation: standUp 1.1s infinite ease-in-out; }}
+.dog-sleep {{ animation: breatheSlow 2.4s infinite ease-in-out; }}
+.bone-anim {{ animation: munchBone 0.45s infinite ease-in-out; transform-origin: center; }}
+</style>
+</head>
+<body>
+<div class="dog-stage" id="stage">
+    <div id="scene-svg"></div>
+    <div class="status-text" id="caption"></div>
+    <div class="sub-badge" id="badge"></div>
+</div>
+<script>
+const mode = "{dog_mode}";
+const trick = "{trick_choice}";
+const recStreak = {rec_streak};
 
-    <script>
-        const mode = "{dog_mode}";
-        const trick = "{trick_choice}";
-        const recStreak = {rec_streak};
+function getDogSVG(state) {{
+    let bodyClass = "";
+    let tailClass = "tail-happy";
+    let eyeMarkup = '<circle cx="114" cy="46" r="3.5" fill="#2C221E"/><circle cx="128" cy="46" r="3.5" fill="#2C221E"/><circle cx="115" cy="45" r="1.2" fill="#FFF"/>';
+    let mouthMarkup = '<path d="M 117 56 Q 122 62 127 56" stroke="#2C221E" stroke-width="2" fill="none"/><path d="M 120 59 Q 122 66 125 59" fill="#FF8A9B"/>';
+    let earLeft = '<ellipse cx="103" cy="45" rx="7" ry="13" transform="rotate(15 103 45)" fill="#C68B59"/>';
+    let extraProps = '';
+    let dogColor = "#E6B17E";
 
-        function getDogSVG(state) {{
-            let bodyClass = "";
-            let tailClass = "tail-happy";
-            let eyeMarkup = '<circle cx="114" cy="46" r="3.5" fill="#2C221E"/><circle cx="128" cy="46" r="3.5" fill="#2C221E"/><circle cx="115" cy="45" r="1.2" fill="#FFF"/>';
-            let mouthMarkup = '<path d="M 117 56 Q 122 62 127 56" stroke="#2C221E" stroke-width="2" fill="none"/><path d="M 120 59 Q 122 66 125 59" fill="#FF8A9B"/>';
-            let earLeft = '<ellipse cx="103" cy="45" rx="7" ry="13" transform="rotate(15 103 45)" fill="#C68B59"/>';
-            let extraProps = '';
-            let dogColor = "#E6B17E";
-
-            if (state === "excited") {{
-                bodyClass = "dog-bounce";
-                extraProps = '<text x="142" y="32" font-size="16">💛</text><text x="42" y="36" font-size="14">✨</text>';
-            }} else if (state === "eating") {{
-                bodyClass = "dog-bounce";
-                extraProps = '<g class="bone-anim"><rect x="142" y="64" width="22" height="7" rx="3" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="141" cy="64" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="141" cy="71" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="165" cy="64" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="165" cy="71" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/></g>';
-            }} else if (state === "toy") {{
-                bodyClass = "dog-bounce";
-                extraProps = '<circle cx="154" cy="80" r="10" fill="#FF6F91" stroke="#F3D078" stroke-width="2"/><path d="M 147 75 Q 154 85 161 75" stroke="#FFF" stroke-width="1.5" fill="none"/>';
-            }} else if (state === "sleep") {{
-                bodyClass = "dog-sleep";
-                tailClass = "";
-                eyeMarkup = '<path d="M 110 47 Q 114 50 118 47" stroke="#2C221E" stroke-width="2" fill="none"/><path d="M 124 47 Q 128 50 132 47" stroke="#2C221E" stroke-width="2" fill="none"/>';
-                mouthMarkup = '<path d="M 118 56 Q 122 58 126 56" stroke="#2C221E" stroke-width="2" fill="none"/>';
-                extraProps = '<text x="142" y="34" font-size="14" fill="#FFE8A3" font-weight="bold">Zzz...</text>';
-            }} else if (state === "chase") {{
-                bodyClass = "dog-chase";
-                extraProps = '<text x="148" y="35" font-size="15">🌀</text>';
-            }} else if (state === "maennchen") {{
-                bodyClass = "dog-maennchen";
-                extraProps = '<text x="145" y="30" font-size="16">🐾✨</text>';
-            }} else if (state === "sick_sad" || state === "sick_half_bone") {{
-                tailClass = "";
-                dogColor = "#C9B7A6";
-                earLeft = '<ellipse cx="101" cy="51" rx="6" ry="14" transform="rotate(5 101 51)" fill="#9C7A5E"/>';
-                eyeMarkup = '<circle cx="114" cy="48" r="3" fill="#2C221E"/><circle cx="128" cy="48" r="3" fill="#2C221E"/><path d="M 109 42 L 118 45" stroke="#2C221E" stroke-width="1.8"/><path d="M 133 42 L 124 45" stroke="#2C221E" stroke-width="1.8"/>';
-                mouthMarkup = '<path d="M 116 60 Q 122 54 128 60" stroke="#2C221E" stroke-width="2" fill="none"/>';
-                extraProps = '<text x="138" y="34" font-size="15">🤒💧</text>';
-                if (state === "sick_half_bone") {{
-                    extraProps += '<g><rect x="144" y="76" width="13" height="6" rx="2" fill="#FFF8E7" stroke="#A89F91" stroke-width="1.5"/><circle cx="143" cy="76" r="4" fill="#FFF8E7" stroke="#A89F91" stroke-width="1.5"/><circle cx="143" cy="82" r="4" fill="#FFF8E7" stroke="#A89F91" stroke-width="1.5"/></g>';
-                }}
-            }}
-
-            return `
-            <svg width="210" height="105" viewBox="0 0 210 105">
-                <ellipse cx="100" cy="92" rx="52" ry="7" fill="rgba(212,175,55,0.25)"/>
-                <g class="${{bodyClass}}">
-                    <path class="${{tailClass}}" d="M 65 70 Q 46 52 52 42" stroke="#C68B59" stroke-width="7" stroke-linecap="round" fill="none"/>
-                    <ellipse cx="90" cy="72" rx="28" ry="17" fill="${{dogColor}}"/>
-                    <rect x="70" y="82" width="8" height="12" rx="4" fill="#C68B59"/>
-                    <rect x="82" y="83" width="8" height="11" rx="4" fill="${{dogColor}}"/>
-                    <rect x="102" y="83" width="8" height="11" rx="4" fill="#C68B59"/>
-                    <rect x="112" y="82" width="8" height="12" rx="4" fill="${{dogColor}}"/>
-                    <path d="M 105 60 Q 116 68 124 59" stroke="#FFD700" stroke-width="4" fill="none"/>
-                    <circle cx="120" cy="48" r="18" fill="${{dogColor}}"/>
-                    ${{earLeft}}
-                    <ellipse cx="136" cy="45" rx="6" ry="12" transform="rotate(-15 136 45)" fill="#C68B59"/>
-                    ${{eyeMarkup}}
-                    <ellipse cx="122" cy="52" rx="4" ry="2.8" fill="#2C221E"/>
-                    ${{mouthMarkup}}
-                </g>
-                ${{extraProps}}
-            </svg>`;
+    if (state === "excited") {{
+        bodyClass = "dog-bounce";
+        extraProps = '<text x="142" y="32" font-size="16">💛</text><text x="42" y="36" font-size="14">✨</text>';
+    }} else if (state === "eating") {{
+        bodyClass = "dog-bounce";
+        extraProps = '<g class="bone-anim"><rect x="142" y="64" width="22" height="7" rx="3" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="141" cy="64" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="141" cy="71" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="165" cy="64" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="165" cy="71" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/></g>';
+    }} else if (state === "toy") {{
+        bodyClass = "dog-bounce";
+        extraProps = '<circle cx="154" cy="80" r="10" fill="#FF6F91" stroke="#F3D078" stroke-width="2"/><path d="M 147 75 Q 154 85 161 75" stroke="#FFF" stroke-width="1.5" fill="none"/>';
+    }} else if (state === "sleep") {{
+        bodyClass = "dog-sleep";
+        tailClass = "";
+        eyeMarkup = '<path d="M 110 47 Q 114 50 118 47" stroke="#2C221E" stroke-width="2" fill="none"/><path d="M 124 47 Q 128 50 132 47" stroke="#2C221E" stroke-width="2" fill="none"/>';
+        mouthMarkup = '<path d="M 118 56 Q 122 58 126 56" stroke="#2C221E" stroke-width="2" fill="none"/>';
+        extraProps = '<text x="142" y="34" font-size="14" fill="#FFE8A3" font-weight="bold">Zzz...</text>';
+    }} else if (state === "chase") {{
+        bodyClass = "dog-chase";
+        extraProps = '<text x="148" y="35" font-size="15">🌀</text>';
+    }} else if (state === "maennchen") {{
+        bodyClass = "dog-maennchen";
+        extraProps = '<text x="145" y="30" font-size="16">🐾✨</text>';
+    }} else if (state === "sick_sad" || state === "sick_half_bone") {{
+        tailClass = "";
+        dogColor = "#C9B7A6";
+        earLeft = '<ellipse cx="101" cy="51" rx="6" ry="14" transform="rotate(5 101 51)" fill="#9C7A5E"/>';
+        eyeMarkup = '<circle cx="114" cy="48" r="3" fill="#2C221E"/><circle cx="128" cy="48" r="3" fill="#2C221E"/><path d="M 109 42 L 118 45" stroke="#2C221E" stroke-width="1.8"/><path d="M 133 42 L 124 45" stroke="#2C221E" stroke-width="1.8"/>';
+        mouthMarkup = '<path d="M 116 60 Q 122 54 128 60" stroke="#2C221E" stroke-width="2" fill="none"/>';
+        extraProps = '<text x="138" y="34" font-size="15">🤒💧</text>';
+        if (state === "sick_half_bone") {{
+            extraProps += '<g><rect x="144" y="76" width="13" height="6" rx="2" fill="#FFF8E7" stroke="#A89F91" stroke-width="1.5"/><circle cx="143" cy="76" r="4" fill="#FFF8E7" stroke="#A89F91" stroke-width="1.5"/><circle cx="143" cy="82" r="4" fill="#FFF8E7" stroke="#A89F91" stroke-width="1.5"/></g>';
         }}
+    }}
 
-        const scene = document.getElementById("scene-svg");
-        const caption = document.getElementById("caption");
-        const badge = document.getElementById("badge");
+    return `<svg width="210" height="105" viewBox="0 0 210 105">
+        <ellipse cx="100" cy="92" rx="52" ry="7" fill="rgba(212,175,55,0.25)"/>
+        <g class="${{bodyClass}}">
+            <path class="${{tailClass}}" d="M 65 70 Q 46 52 52 42" stroke="#C68B59" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <ellipse cx="90" cy="72" rx="28" ry="17" fill="${{dogColor}}"/>
+            <rect x="70" y="82" width="8" height="12" rx="4" fill="#C68B59"/>
+            <rect x="82" y="83" width="8" height="11" rx="4" fill="${{dogColor}}"/>
+            <rect x="102" y="83" width="8" height="11" rx="4" fill="#C68B59"/>
+            <rect x="112" y="82" width="8" height="12" rx="4" fill="${{dogColor}}"/>
+            <path d="M 105 60 Q 116 68 124 59" stroke="#FFD700" stroke-width="4" fill="none"/>
+            <circle cx="120" cy="48" r="18" fill="${{dogColor}}"/>
+            ${{earLeft}}
+            <ellipse cx="136" cy="45" rx="6" ry="12" transform="rotate(-15 136 45)" fill="#C68B59"/>
+            ${{eyeMarkup}}
+            <ellipse cx="122" cy="52" rx="4" ry="2.8" fill="#2C221E"/>
+            ${{mouthMarkup}}
+        </g>
+        ${{extraProps}}
+    </svg>`;
+}}
 
-        const trickLabels = {{
-            "toy": "Er hat seinen Knochen verputzt und spielt vergnügt mit seinem Spielzeugball!",
-            "sleep": "Satt und glücklich macht er jetzt ein gemütliches Nickerchen.",
-            "chase": "Voller Energie jagt er fröhlich seinen eigenen Schwanz!",
-            "maennchen": "Er macht stolz Männchen für dich!"
-        }};
+const scene = document.getElementById("scene-svg");
+const caption = document.getElementById("caption");
+const badge = document.getElementById("badge");
 
-        if (mode === "excited_greet") {{
-            scene.innerHTML = getDogSVG("excited");
-            caption.innerText = "Dein kleiner Begleiter freut sich riesig, dich zu sehen!";
-            badge.innerText = "Schreib deinen heutigen Eintrag, um ihm seinen Knochen zu geben.";
-        }} else if (mode === "eat_and_play") {{
-            scene.innerHTML = getDogSVG("eating");
-            caption.innerText = "Knochen-Zeit! Er verputzt genüsslich seine Belohnung...";
-            badge.innerText = "Danke für deinen heutigen Eintrag!";
-            setTimeout(() => {{
-                scene.innerHTML = getDogSVG(trick);
-                caption.innerText = trickLabels[trick] || trickLabels["toy"];
-            }}, 3200);
-        }} else if (["toy", "sleep", "chase", "maennchen"].includes(mode)) {{
-            scene.innerHTML = getDogSVG(mode);
-            caption.innerText = trickLabels[mode];
-            badge.innerText = "Heutiger Eintrag gespeichert";
-        }} else if (mode === "sick_sad") {{
-            scene.innerHTML = getDogSVG("sick_sad");
-            caption.innerText = "Oh nein... dein kleiner Hund ist krank und schaut ganz traurig.";
-            badge.innerText = `Pflege ihn gesund: ${{recStreak}} / 5 Tage in Folge Tagebuch geschrieben`;
-        }} else if (mode === "sick_half_bone") {{
-            scene.innerHTML = getDogSVG("sick_half_bone");
-            caption.innerText = "Er hat seinen Knochen heute nur halb aufgegessen und ruht sich aus...";
-            badge.innerText = `Genesung läuft: ${{recStreak}} / 5 Tage in Folge geschafft!`;
-        }}
-    </script>
-    </body>
-    </html>
-    """
+const trickLabels = {{
+    "toy": "Er hat seinen Knochen verputzt und spielt vergnügt mit seinem Spielzeugball!",
+    "sleep": "Satt und glücklich macht er jetzt ein gemütliches Nickerchen.",
+    "chase": "Voller Energie jagt er fröhlich seinen eigenen Schwanz!",
+    "maennchen": "Er macht stolz Männchen für dich!"
+}};
+
+if (mode === "excited_greet") {{
+    scene.innerHTML = getDogSVG("excited");
+    caption.innerText = "Dein kleiner Begleiter freut sich riesig, dich zu sehen!";
+    badge.innerText = "Schreib deinen heutigen Eintrag, um ihm seinen Knochen zu geben.";
+}} else if (mode === "eat_and_play") {{
+    scene.innerHTML = getDogSVG("eating");
+    caption.innerText = "Knochen-Zeit! Er verputzt genüsslich seine Belohnung...";
+    badge.innerText = "Danke für deinen heutigen Eintrag!";
+    setTimeout(() => {{
+        scene.innerHTML = getDogSVG(trick);
+        caption.innerText = trickLabels[trick] || trickLabels["toy"];
+    }}, 3200);
+}} else if (["toy", "sleep", "chase", "maennchen"].includes(mode)) {{
+    scene.innerHTML = getDogSVG(mode);
+    caption.innerText = trickLabels[mode];
+    badge.innerText = "Heutiger Eintrag gespeichert";
+}} else if (mode === "sick_sad") {{
+    scene.innerHTML = getDogSVG("sick_sad");
+    caption.innerText = "Oh nein... dein kleiner Hund ist krank und schaut ganz traurig.";
+    badge.innerText = `Pflege ihn gesund: ${{recStreak}} / 5 Tage in Folge Tagebuch geschrieben`;
+}} else if (mode === "sick_half_bone") {{
+    scene.innerHTML = getDogSVG("sick_half_bone");
+    caption.innerText = "Er hat seinen Knochen heute nur halb aufgegessen und ruht sich aus...";
+    badge.innerText = `Genesung läuft: ${{recStreak}} / 5 Tage in Folge geschafft!`;
+}}
+</script>
+</body>
+</html>"""
     components.html(dog_html, height=200)
 
     existing = data["journal"].get(today_str, {})
@@ -1235,15 +1216,16 @@ elif layer == "Tagebuch":
                 for d_key in dates_in_month:
                     entry = data["journal"][d_key]
                     d_nice = date.fromisoformat(d_key).strftime("%d.%m.%Y")
-                    st.markdown(f"""
-                    <div class="gold-card" style="padding:12px 14px; margin-bottom:10px;">
-                        <div style="color:#FFE8A3; font-weight:700; margin-bottom:6px; border-bottom:1px solid rgba(212,175,55,0.35); padding-bottom:4px;">{d_nice}</div>
-                        <div style="color:#FFFFFF;"><b>Schöner Tag weil:</b> 1) {entry.get('grund_1','-')} | 2) {entry.get('grund_2','-')} | 3) {entry.get('grund_3','-')}</div>
-                        <div style="color:#FFFFFF;"><b>Dankbar für:</b> {entry.get('dankbar','-')}</div>
-                        <div style="color:#FFFFFF;"><b>Stolz auf gestern:</b> {entry.get('stolz','-')}</div>
-                        <div style="color:#FFFFFF;"><b>Tagesziel:</b> {entry.get('ziel','-')}</div>
-                    </div>
-                    """, unsafe_allow_html=True)
+                    entry_html = (
+                        f'<div class="gold-card" style="padding:12px 14px; margin-bottom:10px;">'
+                        f'<div style="color:#FFE8A3; font-weight:700; margin-bottom:6px; border-bottom:1px solid rgba(212,175,55,0.35); padding-bottom:4px;">{d_nice}</div>'
+                        f'<div style="color:#FFFFFF;"><b>Schöner Tag weil:</b> 1) {entry.get("grund_1","-")} | 2) {entry.get("grund_2","-")} | 3) {entry.get("grund_3","-")}</div>'
+                        f'<div style="color:#FFFFFF;"><b>Dankbar für:</b> {entry.get("dankbar","-")}</div>'
+                        f'<div style="color:#FFFFFF;"><b>Stolz auf gestern:</b> {entry.get("stolz","-")}</div>'
+                        f'<div style="color:#FFFFFF;"><b>Tagesziel:</b> {entry.get("ziel","-")}</div>'
+                        f'</div>'
+                    )
+                    st.markdown(entry_html, unsafe_allow_html=True)
 
 # ==========================================
 # LAYER 3: LISTE FÜR ANSCHAFFUNGEN
@@ -1288,35 +1270,38 @@ elif layer == "Anschaffungen":
             price_str = f"{item['price']:.2f} €".replace(".", ",")
 
             if item.get("chosen_month") == curr_month:
-                st.markdown(f"""
-                <div class="wish-selected">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-weight:700; font-size:1.08rem; color:#FFE8A3;">{item['name']}</span>
-                        <span style="font-weight:700; color:#FFE8A3;">{price_str}</span>
-                    </div>
-                    <div style="font-size:0.82rem; color:#FFFFFF; margin-top:4px;">Deine Wahl für {format_month_de(curr_month)}</div>
-                </div>
-                """, unsafe_allow_html=True)
+                wish_html = (
+                    f'<div class="wish-selected">'
+                    f'<div style="display:flex; justify-content:space-between; align-items:center;">'
+                    f'<span style="font-weight:700; font-size:1.08rem; color:#FFE8A3;">{item["name"]}</span>'
+                    f'<span style="font-weight:700; color:#FFE8A3;">{price_str}</span>'
+                    f'</div>'
+                    f'<div style="font-size:0.82rem; color:#FFFFFF; margin-top:4px;">Deine Wahl für {format_month_de(curr_month)}</div>'
+                    f'</div>'
+                )
+                st.markdown(wish_html, unsafe_allow_html=True)
             elif chosen_this_month is not None:
-                st.markdown(f"""
-                <div class="wish-disabled">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-weight:600; color:#D0E0DF;">{item['name']}</span>
-                        <span style="color:#D0E0DF;">{price_str}</span>
-                    </div>
-                    <div style="font-size:0.76rem; color:#B8CECC; margin-top:4px;">Wieder wählbar ab nächstem Monat (noch {days_left} Tage auf der Liste)</div>
-                </div>
-                """, unsafe_allow_html=True)
+                wish_html = (
+                    f'<div class="wish-disabled">'
+                    f'<div style="display:flex; justify-content:space-between; align-items:center;">'
+                    f'<span style="font-weight:600; color:#D0E0DF;">{item["name"]}</span>'
+                    f'<span style="color:#D0E0DF;">{price_str}</span>'
+                    f'</div>'
+                    f'<div style="font-size:0.76rem; color:#B8CECC; margin-top:4px;">Wieder wählbar ab nächstem Monat (noch {days_left} Tage auf der Liste)</div>'
+                    f'</div>'
+                )
+                st.markdown(wish_html, unsafe_allow_html=True)
             else:
-                st.markdown(f"""
-                <div class="wish-active">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-weight:700; color:#FFFFFF;">{item['name']}</span>
-                        <span style="font-weight:700; color:#FFE8A3;">{price_str}</span>
-                    </div>
-                    <div style="font-size:0.76rem; color:#D7ECEB; margin-top:3px;">Verfällt automatisch in {days_left} Tagen</div>
-                </div>
-                """, unsafe_allow_html=True)
+                wish_html = (
+                    f'<div class="wish-active">'
+                    f'<div style="display:flex; justify-content:space-between; align-items:center;">'
+                    f'<span style="font-weight:700; color:#FFFFFF;">{item["name"]}</span>'
+                    f'<span style="font-weight:700; color:#FFE8A3;">{price_str}</span>'
+                    f'</div>'
+                    f'<div style="font-size:0.76rem; color:#D7ECEB; margin-top:3px;">Verfällt automatisch in {days_left} Tagen</div>'
+                    f'</div>'
+                )
+                st.markdown(wish_html, unsafe_allow_html=True)
                 if st.button(f"Diesen Monat gönnen: {item['name']}", key=f"buy_{item['id']}", use_container_width=True):
                     item["chosen_month"] = curr_month
                     save_data(data)
