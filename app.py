@@ -15,7 +15,7 @@ from cryptography.fernet import Fernet, InvalidToken
 # 1. SEITEN-KONFIGURATION & ZEITZONE
 # ==========================================
 st.set_page_config(
-    page_title="S-Life",
+    page_title="GoodVibe",
     page_icon="✨",
     layout="centered",
     initial_sidebar_state="collapsed"
@@ -45,160 +45,319 @@ def format_month_de(ym: str) -> str:
     return f"{MONTH_NAMES_DE.get(month, month)} {year}"
 
 # ==========================================
-# 2. ÜBERGEORDNETES DESIGN (PASTELL-TÜRKIS & GOLD)
+# 2. DESIGN: DUNKELTÜRKIS, WEISSE SCHRIFT, LOTUS-MUSTER & 3D-BUDDHAHAND
 # ==========================================
-st.markdown("""
+# Zartes Lotus-/Mandala-Muster als SVG-Data-URI für den Hintergrund
+LOTUS_PATTERN_SVG = (
+    "data:image/svg+xml;utf8,"
+    "<svg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'>"
+    "<g fill='none' stroke='%23D4AF37' stroke-width='0.65' stroke-opacity='0.13'>"
+    "<circle cx='42' cy='42' r='34'/>"
+    "<circle cx='42' cy='42' r='16'/>"
+    "<path d='M42 8 C50 24 50 34 42 42 C34 34 34 24 42 8 Z'/>"
+    "<path d='M42 76 C50 60 50 50 42 42 C34 50 34 60 42 76 Z'/>"
+    "<path d='M8 42 C24 34 34 34 42 42 C34 50 24 50 8 42 Z'/>"
+    "<path d='M76 42 C60 34 50 34 42 42 C50 50 60 50 76 42 Z'/>"
+    "<path d='M18 18 C31 24 37 30 42 42 C30 37 24 31 18 18 Z'/>"
+    "<path d='M66 18 C53 24 47 30 42 42 C54 37 60 31 66 18 Z'/>"
+    "<path d='M18 66 C31 60 37 54 42 42 C30 47 24 53 18 66 Z'/>"
+    "<path d='M66 66 C53 60 47 54 42 42 C54 47 60 53 66 66 Z'/>"
+    "<circle cx='0' cy='0' r='8'/><circle cx='84' cy='0' r='8'/>"
+    "<circle cx='0' cy='84' r='8'/><circle cx='84' cy='84' r='8'/>"
+    "</g></svg>"
+)
+
+st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;600;700&display=swap');
 
-html, body, [class*="css"] {
+html, body, [class*="css"], .stMarkdown, p, span, label, div {{
     font-family: 'Quicksand', sans-serif;
-}
+    color: #FFFFFF;
+}}
 
-/* Smartphone Container Optimierung */
-.block-container {
+/* Dunkeltürkiser Hintergrund mit zartem Lotus-Muster */
+.stApp {{
+    background-color: #083A37;
+    background-image:
+        url("{LOTUS_PATTERN_SVG}"),
+        radial-gradient(circle at 50% 28%, #12635E 0%, #0A4440 55%, #052624 100%);
+    background-repeat: repeat, no-repeat;
+    background-attachment: fixed, fixed;
+    color: #FFFFFF !important;
+}}
+
+/* 3D Goldene Buddha-Hand im Hintergrund */
+.buddha-bg-wrap {{
+    position: fixed;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    height: 460px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.24;
+    filter: drop-shadow(0 18px 28px rgba(0, 12, 11, 0.85))
+            drop-shadow(0 -3px 10px rgba(255, 223, 120, 0.28));
+}}
+
+/* Vordergrund-Container für Smartphone */
+.block-container {{
+    position: relative;
+    z-index: 1;
     max-width: 480px !important;
-    padding-top: 1.2rem !important;
+    padding-top: 1.1rem !important;
     padding-bottom: 4rem !important;
     padding-left: 1rem !important;
     padding-right: 1rem !important;
-}
+}}
 
-/* Pastell Türkis Hintergrund */
-.stApp {
-    background: linear-gradient(180deg, #D8F3F0 0%, #E6F8F6 100%);
-}
+/* HEADER: GoodVibe links + Wort-Navigation rechts auf exakt einer Höhe (auch Mobil) */
+div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) {{
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border-bottom: 1.5px solid #D4AF37;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    gap: 6px !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) > div[data-testid="stColumn"],
+div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) > div[data-testid="column"] {{
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+}}
 
-/* Header mit S-Life oben links & Gold-Unterstrich */
-.slife-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 2px solid #D4AF37;
-    padding-bottom: 8px;
-    margin-bottom: 14px;
-}
-.slife-logo {
+.goodvibe-logo {{
     font-family: 'Playfair Display', serif;
-    font-size: 2rem;
+    font-size: 1.65rem;
     font-weight: 700;
-    color: #B8860B;
-    letter-spacing: 1px;
-    text-shadow: 0 1px 2px rgba(212, 175, 55, 0.25);
-}
-.slife-date {
-    font-size: 0.85rem;
-    color: #4A7C77;
-    font-weight: 600;
-}
+    background: linear-gradient(180deg, #FFF2B2 0%, #E5C158 55%, #B8860B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    line-height: 1.1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}}
 
-/* Goldene Karten / Rahmen */
-.gold-card {
-    background: rgba(255, 255, 255, 0.88);
-    border: 2px solid #D4AF37;
+/* Wort-Navigation oben rechts ohne Radio-Kreise & ohne Emojis */
+div[role="radiogroup"] {{
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}}
+div[role="radiogroup"] > label {{
+    background: rgba(6, 40, 38, 0.65) !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+    border-radius: 8px !important;
+    padding: 5px 9px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease;
+}}
+/* Radio-Punkt ausblenden */
+div[role="radiogroup"] > label > div:first-child {{
+    display: none !important;
+}}
+div[role="radiogroup"] > label p {{
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    color: #DCECEB !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}}
+/* Aktiver Layer rechts golden umrahmt / hervorgehoben */
+div[role="radiogroup"] > label:has(input:checked) {{
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.32) 0%, rgba(184, 134, 11, 0.18) 100%) !important;
+    border: 1.5px solid #F3D078 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+}}
+div[role="radiogroup"] > label:has(input:checked) p {{
+    color: #FFF6D6 !important;
+}}
+
+/* Glaskarten in Dunkeltürkis mit Goldrahmen */
+.gold-card {{
+    background: rgba(6, 41, 39, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1.8px solid #D4AF37;
     border-radius: 16px;
     padding: 18px 16px;
     margin-bottom: 18px;
-    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.15);
-}
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 236, 179, 0.2);
+    color: #FFFFFF !important;
+}}
 
-/* Spruch des Tages in Gold zentriert */
-.quote-label {
+/* Spruch des Tages oben in Gold zentriert */
+.quote-label {{
     text-align: center;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #C59B27;
-    margin-bottom: 6px;
+    letter-spacing: 2.2px;
+    color: #F3D078 !important;
+    margin-bottom: 8px;
     font-weight: 700;
-}
-.quote-text {
+}}
+.quote-text {{
     font-family: 'Playfair Display', serif;
     font-style: italic;
     text-align: center;
     font-size: 1.18rem;
-    line-height: 1.5;
-    color: #B8860B;
+    line-height: 1.55;
+    color: #FFE8A3 !important;
     font-weight: 600;
-}
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}}
 
-/* Überschriften mit goldenem Unterstrich */
-.gold-section-title {
+/* Abschnitts-Überschriften in Weiß mit goldenem Unterstrich */
+.gold-section-title {{
     font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    color: #1D3C3A;
+    font-size: 1.22rem;
+    color: #FFFFFF !important;
     border-bottom: 2px solid #D4AF37;
     display: inline-block;
-    padding-bottom: 3px;
-    margin-top: 8px;
+    padding-bottom: 4px;
+    margin-top: 6px;
     margin-bottom: 14px;
-}
+}}
 
-/* Navigation Tabs / Radio Styling im Header */
-div[role="radiogroup"] {
-    display: flex;
-    justify-content: space-between;
-    background: rgba(255, 255, 255, 0.75);
-    border: 1.5px solid #D4AF37;
-    border-radius: 12px;
-    padding: 4px;
-    margin-bottom: 18px;
-}
-div[role="radiogroup"] > label {
-    flex: 1;
-    text-align: center;
-    justify-content: center;
-    padding: 6px 4px !important;
-    border-radius: 9px;
-    font-size: 0.85rem !important;
+/* Eingabefelder, Textareas & Number-Inputs: Dunkeltürkis + Weiße Schrift */
+div[data-baseweb="input"] > div,
+div[data-baseweb="textarea"] > div,
+div[data-baseweb="base-input"] {{
+    background-color: rgba(4, 29, 27, 0.9) !important;
+    border: 1.2px solid rgba(212, 175, 55, 0.6) !important;
+    border-radius: 10px !important;
+    color: #FFFFFF !important;
+}}
+input, textarea {{
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    caret-color: #F3D078 !important;
+}}
+input::placeholder, textarea::placeholder {{
+    color: rgba(255, 255, 255, 0.5) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.5) !important;
+}}
+/* Labels über Eingabefeldern weiß */
+div[data-testid="stWidgetLabel"] p,
+label p,
+.stTextInput label, .stTextArea label, .stNumberInput label {{
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}}
+
+/* NumberInput Plus/Minus Buttons */
+div[data-testid="stNumberInput"] button {{
+    background-color: rgba(13, 74, 70, 0.9) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(212, 175, 55, 0.5) !important;
+}}
+
+/* Expander & Formulare */
+div[data-testid="stExpander"],
+div[data-testid="stForm"] {{
+    background: rgba(6, 41, 39, 0.78) !important;
+    backdrop-filter: blur(5px);
+    border: 1.5px solid rgba(212, 175, 55, 0.65) !important;
+    border-radius: 14px !important;
+    color: #FFFFFF !important;
+}}
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary p,
+div[data-testid="stExpander"] summary svg {{
+    color: #FFFFFF !important;
+    fill: #F3D078 !important;
     font-weight: 700 !important;
-}
+}}
+
+/* Checkboxen rechts mit Goldakzent */
+div[data-testid="stCheckbox"] {{
+    display: flex;
+    justify-content: flex-end;
+}}
+
+/* Buttons: Dunkeltürkis-Gold mit klarer weißer Schrift */
+.stButton > button,
+.stFormSubmitButton > button {{
+    border: 1.5px solid #E5C158 !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #115E59 0%, #093B38 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}}
+.stButton > button p,
+.stFormSubmitButton > button p {{
+    color: #FFFFFF !important;
+}}
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {{
+    border-color: #FFE8A3 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.55) !important;
+}}
+
+/* Info-, Warn- & Erfolgsboxen gut lesbar in Weiß */
+div[data-testid="stAlert"] {{
+    background-color: rgba(7, 48, 45, 0.9) !important;
+    border: 1px solid #D4AF37 !important;
+    color: #FFFFFF !important;
+}}
+div[data-testid="stAlert"] p {{
+    color: #FFFFFF !important;
+}}
+div[data-testid="stCaptionContainer"] p {{
+    color: #D7ECEB !important;
+}}
 
 /* Anschaffungen Karten */
-.wish-selected {
-    background: linear-gradient(135deg, #FFFDF5 0%, #FFF8DC 100%);
-    border: 3px solid #D4AF37;
+.wish-selected {{
+    background: linear-gradient(135deg, rgba(64, 50, 12, 0.88) 0%, rgba(18, 68, 64, 0.92) 100%);
+    border: 2.5px solid #FFD97D;
     border-radius: 14px;
     padding: 14px;
     margin-bottom: 10px;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
-}
-.wish-disabled {
-    background: rgba(235, 240, 240, 0.6);
-    border: 1.5px dashed #B0BEC5;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+    color: #FFFFFF !important;
+}}
+.wish-disabled {{
+    background: rgba(6, 32, 30, 0.55);
+    border: 1.5px dashed rgba(255, 255, 255, 0.25);
     border-radius: 14px;
     padding: 14px;
     margin-bottom: 10px;
-    color: #8E9E9C;
-    opacity: 0.6;
-}
-.wish-active {
-    background: #FFFFFF;
+    opacity: 0.55;
+    color: #CFE0DF !important;
+}}
+.wish-active {{
+    background: rgba(6, 41, 39, 0.84);
     border: 1.5px solid #D4AF37;
     border-radius: 14px;
     padding: 14px;
     margin-bottom: 10px;
-}
+    color: #FFFFFF !important;
+}}
 
-/* Buttons */
-.stButton > button, .stFormSubmitButton > button {
-    border: 1.5px solid #D4AF37 !important;
-    border-radius: 10px !important;
-    background: linear-gradient(135deg, #FFFDF5 0%, #F9EFAF 100%) !important;
-    color: #5C4305 !important;
-    font-weight: 700 !important;
-}
-.stButton > button:hover, .stFormSubmitButton > button:hover {
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5) !important;
-}
-
-/* Goldenes Funkeln Overlay beim Abhaken */
-@keyframes sparkleBurst {
-    0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
-    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
-    100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
-}
-.sparkle-banner {
+/* Goldenes Funkeln beim Abhaken */
+@keyframes sparkleBurst {{
+    0% {{ transform: translate(-50%, -50%) scale(0.3); opacity: 1; }}
+    50% {{ transform: translate(-50%, -50%) scale(1.2); opacity: 1; }}
+    100% {{ transform: translate(-50%, -50%) scale(1.8); opacity: 0; }}
+}}
+.sparkle-banner {{
     position: fixed;
     top: 40%;
     left: 50%;
@@ -207,12 +366,73 @@ div[role="radiogroup"] > label {
     pointer-events: none;
     text-align: center;
     animation: sparkleBurst 1.3s ease-out forwards;
-}
-.sparkle-stars {
+}}
+.sparkle-stars {{
     font-size: 3.2rem;
     text-shadow: 0 0 18px #FFD700, 0 0 32px #D4AF37;
-}
+}}
 </style>
+
+<!-- 3D Goldene Buddha-Hand auf Lotusblüte als plastisches Hintergrund-Relief -->
+<div class="buddha-bg-wrap">
+<svg viewBox="0 0 300 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="gold3D" x1="15%" y1="5%" x2="85%" y2="95%">
+            <stop offset="0%" stop-color="#FFF5C0"/>
+            <stop offset="28%" stop-color="#F0CA68"/>
+            <stop offset="62%" stop-color="#C89629"/>
+            <stop offset="100%" stop-color="#78510A"/>
+        </linearGradient>
+        <linearGradient id="goldHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+            <stop offset="50%" stop-color="#FFE999" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#9A6E14" stop-opacity="0.0"/>
+        </linearGradient>
+        <radialGradient id="palmDepth" cx="48%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="#FFE89E"/>
+            <stop offset="60%" stop-color="#CFA035"/>
+            <stop offset="100%" stop-color="#7D550C"/>
+        </radialGradient>
+    </defs>
+
+    <!-- Zarter Heiligenschein / Mandala-Ring hinter der Hand -->
+    <circle cx="150" cy="185" r="118" fill="none" stroke="url(#gold3D)" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.7"/>
+    <circle cx="150" cy="185" r="104" fill="none" stroke="url(#gold3D)" stroke-width="1.2" opacity="0.5"/>
+
+    <!-- Handfläche & schlanke Buddha-Finger (Abhaya Mudra, 3D schattiert) -->
+    <!-- Kleiner Finger (links) -->
+    <path d="M98 195 C94 152 96 122 103 114 C110 108 116 118 117 148 L119 195 Z" fill="url(#gold3D)" stroke="#6B4707" stroke-width="1.2"/>
+    <!-- Ringfinger -->
+    <path d="M117 190 C115 135 118 92 126 84 C134 78 140 92 140 135 L140 190 Z" fill="url(#gold3D)" stroke="#6B4707" stroke-width="1.2"/>
+    <!-- Mittelfinger -->
+    <path d="M139 188 C139 125 143 74 152 68 C161 64 166 80 165 130 L163 188 Z" fill="url(#gold3D)" stroke="#6B4707" stroke-width="1.2"/>
+    <!-- Zeigefinger -->
+    <path d="M162 192 C165 138 170 96 178 90 C186 86 190 102 186 145 L182 196 Z" fill="url(#gold3D)" stroke="#6B4707" stroke-width="1.2"/>
+
+    <!-- Plastischer Handteller & Handgelenk -->
+    <path d="M96 192 C92 238 106 276 126 294 L126 332 L176 332 L176 294 C198 274 214 236 218 196 C221 172 214 156 205 156 C196 156 189 175 184 202 C182 190 106 186 96 192 Z"
+          fill="url(#palmDepth)" stroke="#6B4707" stroke-width="1.4"/>
+
+    <!-- 3D Lichtkanten auf den Fingern -->
+    <path d="M104 118 L104 182 M127 89 L127 180 M152 74 L152 180 M177 95 L174 184"
+          stroke="url(#goldHighlight)" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Lebenslinien & Dharma-Chakra / Lotus-Symbol in der Handmitte -->
+    <path d="M118 232 Q150 218 182 236" fill="none" stroke="#7A520B" stroke-width="1.6" opacity="0.75"/>
+    <path d="M124 252 Q152 242 176 262" fill="none" stroke="#7A520B" stroke-width="1.4" opacity="0.65"/>
+    <circle cx="150" cy="238" r="16" fill="none" stroke="#FFF4B8" stroke-width="1.6" opacity="0.85"/>
+    <circle cx="150" cy="238" r="5" fill="#FFF4B8" opacity="0.9"/>
+    <path d="M150 216 L150 260 M128 238 L172 238 M135 223 L165 253 M165 223 L135 253"
+          stroke="#FFF4B8" stroke-width="1.1" opacity="0.7"/>
+
+    <!-- 3D Lotusblüten-Sockel am Handgelenk -->
+    <path d="M150 315 C136 335 134 356 150 372 C166 356 164 335 150 315 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
+    <path d="M124 322 C104 336 104 358 134 370 C130 352 130 336 124 322 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
+    <path d="M176 322 C196 336 196 358 166 370 C170 352 170 336 176 322 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
+    <path d="M102 336 C80 348 86 368 122 372 C110 358 106 348 102 336 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
+    <path d="M198 336 C220 348 214 368 178 372 C190 358 194 348 198 336 Z" fill="url(#gold3D)" stroke="#5E3E05" stroke-width="1.2"/>
+</svg>
+</div>
 """, unsafe_allow_html=True)
 
 # ==========================================
@@ -224,8 +444,8 @@ def check_password() -> bool:
 
     st.markdown("""
     <div class="gold-card" style="text-align:center; margin-top: 2rem;">
-        <div class="slife-logo" style="margin-bottom: 6px;">✨ S-Life ✨</div>
-        <div style="color:#4A7C77; font-size:0.95rem;">Dein persönlicher Begleiter.<br>Bitte gib dein Passwort ein:</div>
+        <div class="goodvibe-logo" style="font-size:2.1rem; margin-bottom: 8px;">GoodVibe</div>
+        <div style="color:#FFFFFF; font-size:0.95rem;">Dein persönlicher Begleiter.<br>Bitte gib dein Passwort ein:</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -235,8 +455,8 @@ def check_password() -> bool:
         return False
 
     with st.form("login_form"):
-        pwd_input = st.text_input("Passwort / PIN", type="password", placeholder="Passwort eingeben...")
-        submit_login = st.form_submit_button("Entsperren ✨", use_container_width=True)
+        pwd_input = st.text_input("Passwort", type="password", placeholder="Passwort eingeben...")
+        submit_login = st.form_submit_button("Entsperren", use_container_width=True)
         if submit_login:
             if hmac.compare_digest(pwd_input, str(secret_pwd)):
                 st.session_state["authenticated"] = True
@@ -248,7 +468,6 @@ def check_password() -> bool:
 if not check_password():
     st.stop()
 
-# Prüfe, ob ein gültiger Fernet-Verschlüsselungsschlüssel hinterlegt ist
 def get_cipher() -> Fernet:
     raw_key = st.secrets.get("ENCRYPTION_KEY", "")
     if not raw_key:
@@ -482,7 +701,7 @@ def get_quote_of_the_day() -> tuple[int, str]:
 # ==========================================
 # 5. VERSCHLÜSSELTE DATENSPEICHERUNG (GITHUB + LOKAL)
 # ==========================================
-DATA_FILE = "slife_data.enc"
+DATA_FILE = "goodvibe_data.enc"
 
 DEFAULT_DATA = {
     "todos": [],
@@ -505,7 +724,6 @@ def decrypt_payload(token_str: str) -> dict:
     return json.loads(decrypted_bytes.decode("utf-8"))
 
 def load_data() -> dict:
-    # 1. Aus GitHub laden (verschlüsselt)
     if "GITHUB_TOKEN" in st.secrets and "GITHUB_REPO" in st.secrets:
         token = st.secrets["GITHUB_TOKEN"]
         repo = st.secrets["GITHUB_REPO"]
@@ -521,12 +739,11 @@ def load_data() -> dict:
                     data.setdefault(k, v)
                 return data
         except InvalidToken:
-            st.error("Entschlüsselungsfehler: Der `ENCRYPTION_KEY` passt nicht zur gespeicherten Datei `slife_data.enc`.")
+            st.error("Entschlüsselungsfehler: Der `ENCRYPTION_KEY` passt nicht zur gespeicherten Datei `goodvibe_data.enc`.")
             st.stop()
         except Exception:
             pass
 
-    # 2. Lokaler Fallback (verschlüsselt)
     if os.path.exists(DATA_FILE):
         try:
             with open(DATA_FILE, "r", encoding="utf-8") as f:
@@ -535,7 +752,7 @@ def load_data() -> dict:
                     data.setdefault(k, v)
                 return data
         except InvalidToken:
-            st.error("Entschlüsselungsfehler bei lokaler Datei `slife_data.enc`.")
+            st.error("Entschlüsselungsfehler bei lokaler Datei `goodvibe_data.enc`.")
             st.stop()
         except Exception:
             pass
@@ -546,14 +763,12 @@ def save_data(data: dict):
     st.session_state["app_data"] = data
     encrypted_str = encrypt_payload(data)
 
-    # Lokal verschlüsselt ablegen
     try:
         with open(DATA_FILE, "w", encoding="utf-8") as f:
             f.write(encrypted_str)
     except Exception:
         pass
 
-    # Auf GitHub verschlüsselt synchronisieren
     if "GITHUB_TOKEN" in st.secrets and "GITHUB_REPO" in st.secrets:
         token = st.secrets["GITHUB_TOKEN"]
         repo = st.secrets["GITHUB_REPO"]
@@ -561,7 +776,7 @@ def save_data(data: dict):
         headers = {"Authorization": f"token {token}", "Accept": "application/vnd.github.v3+json"}
         encoded = base64.b64encode(encrypted_str.encode("utf-8")).decode("utf-8")
         payload = {
-            "message": f"Sync encrypted S-Life state ({get_today_str()})",
+            "message": f"Sync encrypted GoodVibe state ({get_today_str()})",
             "content": encoded
         }
         sha = st.session_state.get("gh_sha")
@@ -590,8 +805,6 @@ data = st.session_state["app_data"]
 # 6. LOGIK-CHECKS: HUND & ANSCHAFFUNGSLISTE
 # ==========================================
 def evaluate_dog_health(data: dict):
-    """Wird 3 Tage in Folge kein Tagebuch gemacht -> Hund wird krank.
-    Dann braucht es 5 Tage in Folge Einträge, damit er wieder gesund wird."""
     journal_dates = sorted(data["journal"].keys())
     today = get_today()
 
@@ -643,7 +856,6 @@ def evaluate_dog_health(data: dict):
         save_data(data)
 
 def clean_expired_wishlist_items(data: dict):
-    """Entfernt Gegenstände automatisch, die 3 Monate nicht ausgewählt wurden."""
     today = get_today()
     kept_items = []
     removed_any = False
@@ -673,7 +885,6 @@ def clean_expired_wishlist_items(data: dict):
 evaluate_dog_health(data)
 clean_expired_wishlist_items(data)
 
-# Goldenes Funkeln abspielen, falls gerade abgehakt
 if st.session_state.get("trigger_sparkle"):
     st.markdown("""
     <div class="sparkle-banner">
@@ -683,38 +894,34 @@ if st.session_state.get("trigger_sparkle"):
     st.session_state["trigger_sparkle"] = False
 
 # ==========================================
-# 7. HEADER & LAYER-NAVIGATION
+# 7. HEADER: GOODVIBE LINKS + LAYER RECHTS IN WORTEN AUF EINER HÖHE
 # ==========================================
-today_formatted = get_today().strftime("%d.%m.%Y")
-st.markdown(f"""
-<div class="slife-header">
-    <div class="slife-logo">S-Life</div>
-    <div class="slife-date">✨ {today_formatted}</div>
-</div>
-""", unsafe_allow_html=True)
-
-layer = st.radio(
-    "Navigation",
-    ["✨ Startseite", "🐶 3-Min Tagebuch", "🛍️ Anschaffungen"],
-    horizontal=True,
-    label_visibility="collapsed"
-)
+col_logo, col_nav = st.columns([0.32, 0.68], vertical_alignment="center")
+with col_logo:
+    st.markdown('<div class="goodvibe-logo">GoodVibe</div>', unsafe_allow_html=True)
+with col_nav:
+    layer = st.radio(
+        "Layer",
+        ["Start", "Tagebuch", "Anschaffungen"],
+        horizontal=True,
+        label_visibility="collapsed"
+    )
 
 # ==========================================
-# LAYER 1: STARTSEITE (SPRUCH & NOTIZENLISTE)
+# LAYER 1: START (SPRUCH & NOTIZENLISTE)
 # ==========================================
-if layer == "✨ Startseite":
+if layer == "Start":
     q_num, q_text = get_quote_of_the_day()
     st.markdown(f"""
     <div class="gold-card">
-        <div class="quote-label">✨ Spruch des Tages #{q_num} ✨</div>
+        <div class="quote-label">Spruch des Tages #{q_num}</div>
         <div class="quote-text">„{q_text}“</div>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown('<div class="gold-section-title">Meine Aufgaben & Notizen</div>', unsafe_allow_html=True)
 
-    with st.expander("➕ Neue Aufgabe (mit Teilaufgaben) hinzufügen", expanded=False):
+    with st.expander("Neue Aufgabe mit Teilaufgaben hinzufügen", expanded=False):
         with st.form("add_todo_form", clear_on_submit=True):
             task_title = st.text_input("Hauptaufgabe", placeholder="z. B. Weihnachtsgeschenke einpacken")
             subtasks_raw = st.text_area(
@@ -722,7 +929,7 @@ if layer == "✨ Startseite":
                 placeholder="Geschenkpapier besorgen\nSchleifenband schneiden\nKarten schreiben",
                 height=90
             )
-            submitted = st.form_submit_button("Zur Liste hinzufügen ✨")
+            submitted = st.form_submit_button("Zur Liste hinzufügen")
             if submitted and task_title.strip():
                 subtasks = [
                     {"id": f"sub_{int(time.time()*1000)}_{i}", "text": line.strip()}
@@ -738,15 +945,15 @@ if layer == "✨ Startseite":
                 st.rerun()
 
     if not data["todos"]:
-        st.info("Alles erledigt! Füge oben eine neue Aufgabe hinzu. ✨")
+        st.info("Alles erledigt! Füge oben eine neue Aufgabe hinzu.")
     else:
         for todo in list(data["todos"]):
             with st.container():
                 col_text, col_check = st.columns([0.84, 0.16])
                 with col_text:
-                    st.markdown(f"**🔸 {todo['title']}**")
+                    st.markdown(f"<div style='color:#FFFFFF; font-weight:700; padding-top:4px;'>• {todo['title']}</div>", unsafe_allow_html=True)
                 with col_check:
-                    if st.checkbox("✓", key=f"chk_{todo['id']}", label_visibility="collapsed"):
+                    if st.checkbox("Erledigt", key=f"chk_{todo['id']}", label_visibility="collapsed"):
                         data["todos"] = [t for t in data["todos"] if t["id"] != todo["id"]]
                         save_data(data)
                         st.session_state["trigger_sparkle"] = True
@@ -755,20 +962,20 @@ if layer == "✨ Startseite":
                 for sub in list(todo.get("subtasks", [])):
                     scol_text, scol_check = st.columns([0.84, 0.16])
                     with scol_text:
-                        st.markdown(f"&nbsp;&nbsp;&nbsp;&nbsp;↳ *{sub['text']}*")
+                        st.markdown(f"<div style='color:#E3F4F3; font-style:italic; padding-left:16px;'>↳ {sub['text']}</div>", unsafe_allow_html=True)
                     with scol_check:
-                        if st.checkbox("✓", key=f"chk_{sub['id']}", label_visibility="collapsed"):
+                        if st.checkbox("Erledigt", key=f"chk_{sub['id']}", label_visibility="collapsed"):
                             todo["subtasks"] = [s for s in todo["subtasks"] if s["id"] != sub["id"]]
                             save_data(data)
                             st.session_state["trigger_sparkle"] = True
                             st.rerun()
 
-                st.markdown("<hr style='margin:6px 0 12px 0; border:0; border-top:1px solid #D4AF37; opacity:0.4;'>", unsafe_allow_html=True)
+                st.markdown("<hr style='margin:8px 0 12px 0; border:0; border-top:1px solid rgba(212,175,55,0.45);'>", unsafe_allow_html=True)
 
 # ==========================================
 # LAYER 2: 3-MINUTEN TAGEBUCH & ANIMIERTER HUND
 # ==========================================
-elif layer == "🐶 3-Min Tagebuch":
+elif layer == "Tagebuch":
     today_str = get_today_str()
     has_entry_today = today_str in data["journal"]
     is_sick = data["dog"].get("is_sick", False)
@@ -801,21 +1008,21 @@ elif layer == "🐶 3-Min Tagebuch":
             display: flex; justify-content: center;
         }}
         .dog-stage {{
-            width: 100%; max-width: 430px; height: 185px;
-            background: linear-gradient(180deg, #FFFDF7 0%, #F3FBF9 100%);
-            border: 2px solid #D4AF37; border-radius: 18px;
+            width: 100%; max-width: 450px; height: 185px;
+            background: linear-gradient(180deg, rgba(8, 52, 49, 0.92) 0%, rgba(5, 34, 32, 0.95) 100%);
+            border: 1.8px solid #D4AF37; border-radius: 18px;
             position: relative; overflow: hidden;
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             box-sizing: border-box;
-            box-shadow: 0 4px 12px rgba(212,175,55,0.18);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
         }}
         .status-text {{
-            font-size: 13px; font-weight: 700; color: #1D3C3A;
+            font-size: 13px; font-weight: 700; color: #FFFFFF;
             margin-top: 6px; text-align: center; padding: 0 12px;
         }}
         .sub-badge {{
-            font-size: 11px; color: #B8860B; margin-top: 2px; font-weight: 600;
+            font-size: 11px; color: #F3D078; margin-top: 3px; font-weight: 600;
         }}
         @keyframes wagFast {{
             0%, 100% {{ transform: rotate(-22deg); }}
@@ -878,16 +1085,16 @@ elif layer == "🐶 3-Min Tagebuch":
                 extraProps = '<text x="142" y="32" font-size="16">💛</text><text x="42" y="36" font-size="14">✨</text>';
             }} else if (state === "eating") {{
                 bodyClass = "dog-bounce";
-                extraProps = '<g class="bone-anim"><rect x="142" y="64" width="22" height="7" rx="3" fill="#FFF8E7" stroke="#C59B27" stroke-width="1.5"/><circle cx="141" cy="64" r="4.5" fill="#FFF8E7" stroke="#C59B27" stroke-width="1.5"/><circle cx="141" cy="71" r="4.5" fill="#FFF8E7" stroke="#C59B27" stroke-width="1.5"/><circle cx="165" cy="64" r="4.5" fill="#FFF8E7" stroke="#C59B27" stroke-width="1.5"/><circle cx="165" cy="71" r="4.5" fill="#FFF8E7" stroke="#C59B27" stroke-width="1.5"/></g>';
+                extraProps = '<g class="bone-anim"><rect x="142" y="64" width="22" height="7" rx="3" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="141" cy="64" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="141" cy="71" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="165" cy="64" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/><circle cx="165" cy="71" r="4.5" fill="#FFF8E7" stroke="#D4AF37" stroke-width="1.5"/></g>';
             }} else if (state === "toy") {{
                 bodyClass = "dog-bounce";
-                extraProps = '<circle cx="154" cy="80" r="10" fill="#FF6F91" stroke="#D4AF37" stroke-width="2"/><path d="M 147 75 Q 154 85 161 75" stroke="#FFF" stroke-width="1.5" fill="none"/>';
+                extraProps = '<circle cx="154" cy="80" r="10" fill="#FF6F91" stroke="#F3D078" stroke-width="2"/><path d="M 147 75 Q 154 85 161 75" stroke="#FFF" stroke-width="1.5" fill="none"/>';
             }} else if (state === "sleep") {{
                 bodyClass = "dog-sleep";
                 tailClass = "";
                 eyeMarkup = '<path d="M 110 47 Q 114 50 118 47" stroke="#2C221E" stroke-width="2" fill="none"/><path d="M 124 47 Q 128 50 132 47" stroke="#2C221E" stroke-width="2" fill="none"/>';
                 mouthMarkup = '<path d="M 118 56 Q 122 58 126 56" stroke="#2C221E" stroke-width="2" fill="none"/>';
-                extraProps = '<text x="142" y="34" font-size="14" fill="#B8860B" font-weight="bold">Zzz...</text>';
+                extraProps = '<text x="142" y="34" font-size="14" fill="#FFE8A3" font-weight="bold">Zzz...</text>';
             }} else if (state === "chase") {{
                 bodyClass = "dog-chase";
                 extraProps = '<text x="148" y="35" font-size="15">🌀</text>';
@@ -896,8 +1103,8 @@ elif layer == "🐶 3-Min Tagebuch":
                 extraProps = '<text x="145" y="30" font-size="16">🐾✨</text>';
             }} else if (state === "sick_sad" || state === "sick_half_bone") {{
                 tailClass = "";
-                dogColor = "#D7C4B0";
-                earLeft = '<ellipse cx="101" cy="51" rx="6" ry="14" transform="rotate(5 101 51)" fill="#A98467"/>';
+                dogColor = "#C9B7A6";
+                earLeft = '<ellipse cx="101" cy="51" rx="6" ry="14" transform="rotate(5 101 51)" fill="#9C7A5E"/>';
                 eyeMarkup = '<circle cx="114" cy="48" r="3" fill="#2C221E"/><circle cx="128" cy="48" r="3" fill="#2C221E"/><path d="M 109 42 L 118 45" stroke="#2C221E" stroke-width="1.8"/><path d="M 133 42 L 124 45" stroke="#2C221E" stroke-width="1.8"/>';
                 mouthMarkup = '<path d="M 116 60 Q 122 54 128 60" stroke="#2C221E" stroke-width="2" fill="none"/>';
                 extraProps = '<text x="138" y="34" font-size="15">🤒💧</text>';
@@ -908,7 +1115,7 @@ elif layer == "🐶 3-Min Tagebuch":
 
             return `
             <svg width="210" height="105" viewBox="0 0 210 105">
-                <ellipse cx="100" cy="92" rx="52" ry="7" fill="rgba(212,175,55,0.18)"/>
+                <ellipse cx="100" cy="92" rx="52" ry="7" fill="rgba(212,175,55,0.25)"/>
                 <g class="${{bodyClass}}">
                     <path class="${{tailClass}}" d="M 65 70 Q 46 52 52 42" stroke="#C68B59" stroke-width="7" stroke-linecap="round" fill="none"/>
                     <ellipse cx="90" cy="72" rx="28" ry="17" fill="${{dogColor}}"/>
@@ -916,7 +1123,7 @@ elif layer == "🐶 3-Min Tagebuch":
                     <rect x="82" y="83" width="8" height="11" rx="4" fill="${{dogColor}}"/>
                     <rect x="102" y="83" width="8" height="11" rx="4" fill="#C68B59"/>
                     <rect x="112" y="82" width="8" height="12" rx="4" fill="${{dogColor}}"/>
-                    <path d="M 105 60 Q 116 68 124 59" stroke="#D4AF37" stroke-width="4" fill="none"/>
+                    <path d="M 105 60 Q 116 68 124 59" stroke="#FFD700" stroke-width="4" fill="none"/>
                     <circle cx="120" cy="48" r="18" fill="${{dogColor}}"/>
                     ${{earLeft}}
                     <ellipse cx="136" cy="45" rx="6" ry="12" transform="rotate(-15 136 45)" fill="#C68B59"/>
@@ -933,19 +1140,19 @@ elif layer == "🐶 3-Min Tagebuch":
         const badge = document.getElementById("badge");
 
         const trickLabels = {{
-            "toy": "Er hat seinen Knochen verputzt und spielt vergnügt mit seinem Spielzeugball! 🎾",
-            "sleep": "Satt und glücklich macht er jetzt ein gemütliches Nickerchen. 💤",
-            "chase": "Voller Energie jagt er fröhlich seinen eigenen Schwanz! 🌀",
-            "maennchen": "Er macht stolz Männchen für dich! 🐾"
+            "toy": "Er hat seinen Knochen verputzt und spielt vergnügt mit seinem Spielzeugball!",
+            "sleep": "Satt und glücklich macht er jetzt ein gemütliches Nickerchen.",
+            "chase": "Voller Energie jagt er fröhlich seinen eigenen Schwanz!",
+            "maennchen": "Er macht stolz Männchen für dich!"
         }};
 
         if (mode === "excited_greet") {{
             scene.innerHTML = getDogSVG("excited");
-            caption.innerText = "Dein kleiner Begleiter freut sich riesig, dich zu sehen! 🐶💛";
+            caption.innerText = "Dein kleiner Begleiter freut sich riesig, dich zu sehen!";
             badge.innerText = "Schreib deinen heutigen Eintrag, um ihm seinen Knochen zu geben.";
         }} else if (mode === "eat_and_play") {{
             scene.innerHTML = getDogSVG("eating");
-            caption.innerText = "Mmmh, Knochen-Zeit! Er verputzt genüsslich seine Belohnung... 🦴✨";
+            caption.innerText = "Knochen-Zeit! Er verputzt genüsslich seine Belohnung...";
             badge.innerText = "Danke für deinen heutigen Eintrag!";
             setTimeout(() => {{
                 scene.innerHTML = getDogSVG(trick);
@@ -954,14 +1161,14 @@ elif layer == "🐶 3-Min Tagebuch":
         }} else if (["toy", "sleep", "chase", "maennchen"].includes(mode)) {{
             scene.innerHTML = getDogSVG(mode);
             caption.innerText = trickLabels[mode];
-            badge.innerText = "Heutiger Eintrag gespeichert ✨";
+            badge.innerText = "Heutiger Eintrag gespeichert";
         }} else if (mode === "sick_sad") {{
             scene.innerHTML = getDogSVG("sick_sad");
-            caption.innerText = "Oh nein... dein kleiner Hund ist krank und schaut ganz traurig. 🥺";
+            caption.innerText = "Oh nein... dein kleiner Hund ist krank und schaut ganz traurig.";
             badge.innerText = `Pflege ihn gesund: ${{recStreak}} / 5 Tage in Folge Tagebuch geschrieben`;
         }} else if (mode === "sick_half_bone") {{
             scene.innerHTML = getDogSVG("sick_half_bone");
-            caption.innerText = "Er hat seinen Knochen heute nur halb aufgegessen und ruht sich aus... 🥺🦴";
+            caption.innerText = "Er hat seinen Knochen heute nur halb aufgegessen und ruht sich aus...";
             badge.innerText = `Genesung läuft: ${{recStreak}} / 5 Tage in Folge geschafft!`;
         }}
     </script>
@@ -972,7 +1179,7 @@ elif layer == "🐶 3-Min Tagebuch":
 
     existing = data["journal"].get(today_str, {})
 
-    st.markdown('<div class="gold-section-title">Mein Morgen-Journal</div>', unsafe_allow_html=True)
+    st.markdown('<div class="gold-section-title">3-Minuten Tagebuch</div>', unsafe_allow_html=True)
 
     with st.form("journal_form"):
         st.markdown("**Warum wird Heute ein schöner Tag?**")
@@ -989,7 +1196,7 @@ elif layer == "🐶 3-Min Tagebuch":
         st.markdown("**Welches persönliche Ziel nimmst du dir für Heute vor?**")
         ziel = st.text_input("Ziel:", value=existing.get("ziel", ""), placeholder="Mein heutiges Ziel...")
 
-        save_journal = st.form_submit_button("✨ Eintrag speichern & Knochen füttern 🦴")
+        save_journal = st.form_submit_button("Eintrag speichern & Knochen füttern")
 
         if save_journal:
             if not any([g1.strip(), g2.strip(), g3.strip(), dankbar.strip(), stolz.strip(), ziel.strip()]):
@@ -1023,26 +1230,26 @@ elif layer == "🐶 3-Min Tagebuch":
 
         current_ym = get_month_key()
         for ym, dates_in_month in months_map.items():
-            label_prefix = "📅 Aktueller Monat: " if ym == current_ym else "📖 "
+            label_prefix = "Aktueller Monat: " if ym == current_ym else ""
             with st.expander(f"{label_prefix}{format_month_de(ym)} ({len(dates_in_month)} Einträge)", expanded=False):
                 for d_key in dates_in_month:
                     entry = data["journal"][d_key]
                     d_nice = date.fromisoformat(d_key).strftime("%d.%m.%Y")
                     st.markdown(f"""
                     <div class="gold-card" style="padding:12px 14px; margin-bottom:10px;">
-                        <div style="color:#B8860B; font-weight:700; margin-bottom:6px;">✨ {d_nice}</div>
-                        <div><b>Schöner Tag weil:</b> 1) {entry.get('grund_1','-')} | 2) {entry.get('grund_2','-')} | 3) {entry.get('grund_3','-')}</div>
-                        <div><b>Dankbar für:</b> {entry.get('dankbar','-')}</div>
-                        <div><b>Stolz auf gestern:</b> {entry.get('stolz','-')}</div>
-                        <div><b>Tagesziel:</b> {entry.get('ziel','-')}</div>
+                        <div style="color:#FFE8A3; font-weight:700; margin-bottom:6px; border-bottom:1px solid rgba(212,175,55,0.35); padding-bottom:4px;">{d_nice}</div>
+                        <div style="color:#FFFFFF;"><b>Schöner Tag weil:</b> 1) {entry.get('grund_1','-')} | 2) {entry.get('grund_2','-')} | 3) {entry.get('grund_3','-')}</div>
+                        <div style="color:#FFFFFF;"><b>Dankbar für:</b> {entry.get('dankbar','-')}</div>
+                        <div style="color:#FFFFFF;"><b>Stolz auf gestern:</b> {entry.get('stolz','-')}</div>
+                        <div style="color:#FFFFFF;"><b>Tagesziel:</b> {entry.get('ziel','-')}</div>
                     </div>
                     """, unsafe_allow_html=True)
 
 # ==========================================
 # LAYER 3: LISTE FÜR ANSCHAFFUNGEN
 # ==========================================
-elif layer == "🛍️ Anschaffungen":
-    st.markdown('<div class="gold-section-title">Meine Wunsch- & Anschaffungsliste</div>', unsafe_allow_html=True)
+elif layer == "Anschaffungen":
+    st.markdown('<div class="gold-section-title">Liste für Anschaffungen</div>', unsafe_allow_html=True)
     st.caption("Gönn dir jeden Monat genau eine besondere Sache. Nicht ausgewählte Wünsche verschwinden nach 3 Monaten automatisch.")
 
     with st.form("wishlist_form", clear_on_submit=True):
@@ -1051,7 +1258,7 @@ elif layer == "🛍️ Anschaffungen":
             w_name = st.text_input("Was möchtest du dir kaufen?", placeholder="z. B. Neuer Kuschelpullover")
         with col_price:
             w_price = st.number_input("Preis (€)", min_value=0.0, step=1.0, format="%.2f")
-        add_wish = st.form_submit_button("➕ Auf die Liste setzen")
+        add_wish = st.form_submit_button("Auf die Liste setzen")
         if add_wish and w_name.strip():
             data["wishlist"].append({
                 "id": f"wish_{int(time.time()*1000)}",
@@ -1070,7 +1277,7 @@ elif layer == "🛍️ Anschaffungen":
     )
 
     if chosen_this_month:
-        st.success(f"✨ Du hast dir für **{format_month_de(curr_month)}** bereits deinen Wunsch erfüllt! Im nächsten Monat werden die übrigen Wünsche wieder freigeschaltet.")
+        st.success(f"Du hast dir für {format_month_de(curr_month)} bereits deinen Wunsch erfüllt. Im nächsten Monat werden die übrigen Wünsche wieder freigeschaltet.")
 
     if not data["wishlist"]:
         st.info("Deine Wunschliste ist aktuell leer.")
@@ -1084,33 +1291,33 @@ elif layer == "🛍️ Anschaffungen":
                 st.markdown(f"""
                 <div class="wish-selected">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-weight:700; font-size:1.08rem; color:#B8860B;">👑 {item['name']}</span>
-                        <span style="font-weight:700; color:#B8860B;">{price_str}</span>
+                        <span style="font-weight:700; font-size:1.08rem; color:#FFE8A3;">{item['name']}</span>
+                        <span style="font-weight:700; color:#FFE8A3;">{price_str}</span>
                     </div>
-                    <div style="font-size:0.8rem; color:#8A6D1C; margin-top:4px;">✨ Deine Wahl für {format_month_de(curr_month)}!</div>
+                    <div style="font-size:0.82rem; color:#FFFFFF; margin-top:4px;">Deine Wahl für {format_month_de(curr_month)}</div>
                 </div>
                 """, unsafe_allow_html=True)
             elif chosen_this_month is not None:
                 st.markdown(f"""
                 <div class="wish-disabled">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-weight:600;">🔒 {item['name']}</span>
-                        <span>{price_str}</span>
+                        <span style="font-weight:600; color:#D0E0DF;">{item['name']}</span>
+                        <span style="color:#D0E0DF;">{price_str}</span>
                     </div>
-                    <div style="font-size:0.75rem; margin-top:4px;">Wieder wählbar ab nächstem Monat (noch {days_left} Tage auf der Liste)</div>
+                    <div style="font-size:0.76rem; color:#B8CECC; margin-top:4px;">Wieder wählbar ab nächstem Monat (noch {days_left} Tage auf der Liste)</div>
                 </div>
                 """, unsafe_allow_html=True)
             else:
                 st.markdown(f"""
                 <div class="wish-active">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-weight:700; color:#1D3C3A;">✨ {item['name']}</span>
-                        <span style="font-weight:700; color:#B8860B;">{price_str}</span>
+                        <span style="font-weight:700; color:#FFFFFF;">{item['name']}</span>
+                        <span style="font-weight:700; color:#FFE8A3;">{price_str}</span>
                     </div>
-                    <div style="font-size:0.75rem; color:#5C7A77; margin-top:3px;">Verfällt automatisch in {days_left} Tagen</div>
+                    <div style="font-size:0.76rem; color:#D7ECEB; margin-top:3px;">Verfällt automatisch in {days_left} Tagen</div>
                 </div>
                 """, unsafe_allow_html=True)
-                if st.button(f"💛 Diesen Monat gönnen: {item['name']}", key=f"buy_{item['id']}", use_container_width=True):
+                if st.button(f"Diesen Monat gönnen: {item['name']}", key=f"buy_{item['id']}", use_container_width=True):
                     item["chosen_month"] = curr_month
                     save_data(data)
                     st.session_state["trigger_sparkle"] = True
