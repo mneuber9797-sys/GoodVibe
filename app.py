@@ -149,85 +149,93 @@ div[data-testid="stDecoration"] {{
     position: relative;
     z-index: 1;
     max-width: 500px !important;
-    padding-top: 2.6rem !important;
+    padding-top: 2.5rem !important;
     padding-bottom: 4rem !important;
-    padding-left: 0.85rem !important;
-    padding-right: 0.85rem !important;
+    padding-left: 0.95rem !important;
+    padding-right: 0.95rem !important;
 }}
 
-/* HEADER: GoodVibe links + 4 Layer rechts in Worten auf einer Höhe */
-div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) {{
+/* HEADER: Good / Vibe untereinander links + Hamburger-Button rechts auf einer Höhe */
+div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo-stacked) {{
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
     border-bottom: 1.5px solid #D4AF37;
-    padding-top: 4px;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
-    gap: 4px !important;
+    padding-top: 2px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    gap: 10px !important;
 }}
-div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) > div[data-testid="stColumn"],
-div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo) > div[data-testid="column"] {{
+div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo-stacked) > div[data-testid="stColumn"],
+div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo-stacked) > div[data-testid="column"] {{
     width: auto !important;
     min-width: 0 !important;
     flex: 0 1 auto !important;
 }}
 
-.goodvibe-logo {{
+.goodvibe-logo-stacked {{
     font-family: 'Playfair Display', serif;
-    font-size: 1.38rem;
+    font-size: 1.48rem;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.8px;
+    display: inline-block;
+    background: linear-gradient(180deg, #FFF4BD 0%, #E7C35A 55%, #B8860B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}}
+
+.goodvibe-logo-inline {{
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
     font-weight: 700;
     background: linear-gradient(180deg, #FFF4BD 0%, #E7C35A 55%, #B8860B 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    letter-spacing: 0.3px;
-    white-space: nowrap;
-    line-height: 1.25;
-    padding-top: 2px;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
 }}
 
-/* Wort-Navigation oben rechts */
-div[role="radiogroup"] {{
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 3px !important;
-    background: transparent !important;
-    border: none !important;
+/* Hamburger-Button (☰) rechts im Header */
+div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo-stacked) div.stButton > button {{
+    width: 48px !important;
+    height: 44px !important;
+    min-height: 44px !important;
     padding: 0 !important;
+    border-radius: 11px !important;
+    border: 1.6px solid #E5C158 !important;
+    background: linear-gradient(135deg, rgba(17, 94, 89, 0.95) 0%, rgba(7, 48, 45, 0.95) 100%) !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo-stacked) div.stButton > button p {{
+    font-size: 1.45rem !important;
+    line-height: 1 !important;
+    color: #FFE8A3 !important;
     margin: 0 !important;
 }}
-div[role="radiogroup"] > label {{
-    background: rgba(5, 34, 32, 0.78) !important;
-    border: 1px solid rgba(212, 175, 55, 0.42) !important;
-    border-radius: 7px !important;
-    padding: 4px 6px !important;
-    margin: 0 !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease;
+
+/* Aufgeklappte Layer-Übersicht unter dem Hamburger-Button */
+.nav-drawer-box {{
+    background: rgba(5, 34, 32, 0.94);
+    border: 1.5px solid #D4AF37;
+    border-radius: 14px;
+    padding: 8px 12px 4px 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }}
-div[role="radiogroup"] > label > div:first-child {{
-    display: none !important;
-}}
-div[role="radiogroup"] > label p {{
-    font-size: 0.68rem !important;
-    font-weight: 700 !important;
-    color: #E2F2F1 !important;
-    margin: 0 !important;
-    white-space: nowrap !important;
-}}
-div[role="radiogroup"] > label:has(input:checked) {{
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.38) 0%, rgba(184, 134, 11, 0.22) 100%) !important;
-    border: 1.4px solid #F3D078 !important;
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.38);
-}}
-div[role="radiogroup"] > label:has(input:checked) p {{
-    color: #FFF8DC !important;
+.nav-drawer-title {{
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #F3D078 !important;
+    text-align: center;
+    margin-bottom: 4px;
+    font-weight: 700;
 }}
 
 /* Glaskarten */
@@ -343,7 +351,17 @@ div[data-testid="stCheckbox"] {{
     box-shadow: 0 0 12px rgba(212, 175, 55, 0.55) !important;
 }}
 
-/* Dialog / Modal Styling in Dunkeltürkis & Gold */
+/* Aktiver Layer im Hamburger-Menü golden hervorgehoben */
+.stButton > button[kind="primary"] {{
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.42) 0%, rgba(150, 108, 12, 0.32) 100%) !important;
+    border: 1.8px solid #FFE8A3 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35) !important;
+}}
+.stButton > button[kind="primary"] p {{
+    color: #FFF8DC !important;
+}}
+
+/* Dialog / Modal Styling */
 div[role="dialog"] {{
     background: linear-gradient(180deg, #0B4643 0%, #062A28 100%) !important;
     border: 2px solid #D4AF37 !important;
@@ -472,7 +490,6 @@ div[data-testid="stHorizontalBlock"]:has(.dream-grid-marker) > div[data-testid="
     box-shadow: 0 10px 20px rgba(212,175,55,0.35);
 }}
 
-/* Unsichtbarer Klick-Button exakt über der jeweiligen Traumkarte */
 div[data-testid="stColumn"]:has(.dream-card-slot) div.stButton,
 div[data-testid="column"]:has(.dream-card-slot) div.stButton {{
     margin-top: -158px !important;
@@ -559,7 +576,7 @@ def check_password() -> bool:
 
     login_card = (
         '<div class="gold-card" style="text-align:center; margin-top: 1.5rem;">'
-        '<div class="goodvibe-logo" style="font-size:2.1rem; margin-bottom: 8px;">GoodVibe</div>'
+        '<div class="goodvibe-logo-inline" style="margin-bottom: 8px;">GoodVibe</div>'
         '<div style="color:#FFFFFF; font-size:0.95rem;">Dein persönlicher Begleiter.<br>Bitte gib dein Passwort ein:</div>'
         '</div>'
     )
@@ -1103,7 +1120,6 @@ def build_dream_card_svg(category: str, dream_name: str, uid: str) -> str:
         safe_title = safe_title[:15] + "…"
 
     if category == "Liebe":
-        # Silberkarte mit herzförmigem 3D-Rubin
         svg = (
             f'<svg viewBox="0 0 160 205" width="100%" height="154" xmlns="http://www.w3.org/2000/svg">'
             f'<defs>'
@@ -1130,7 +1146,6 @@ def build_dream_card_svg(category: str, dream_name: str, uid: str) -> str:
             f'</svg>'
         )
     elif category == "Spaß":
-        # Dunkel-goldene Karte mit fröhlichem Smiley als gelbem 3D-Tansanit
         svg = (
             f'<svg viewBox="0 0 160 205" width="100%" height="154" xmlns="http://www.w3.org/2000/svg">'
             f'<defs>'
@@ -1158,7 +1173,6 @@ def build_dream_card_svg(category: str, dream_name: str, uid: str) -> str:
             f'</svg>'
         )
     elif category == "Hass":
-        # Bronzekarte mit orangem Edelstein als 3D-Faust
         svg = (
             f'<svg viewBox="0 0 160 205" width="100%" height="154" xmlns="http://www.w3.org/2000/svg">'
             f'<defs>'
@@ -1185,7 +1199,6 @@ def build_dream_card_svg(category: str, dream_name: str, uid: str) -> str:
             f'</svg>'
         )
     elif category == "Angst":
-        # Eisenkarte mit tiefblauem Topas als 3D-Träne
         svg = (
             f'<svg viewBox="0 0 160 205" width="100%" height="154" xmlns="http://www.w3.org/2000/svg">'
             f'<defs>'
@@ -1212,7 +1225,6 @@ def build_dream_card_svg(category: str, dream_name: str, uid: str) -> str:
             f'</svg>'
         )
     else:
-        # Nichts: Holzkarte mit schwarzem 3D-Onyx als Fragezeichen
         svg = (
             f'<svg viewBox="0 0 160 205" width="100%" height="154" xmlns="http://www.w3.org/2000/svg">'
             f'<defs>'
@@ -1336,18 +1348,39 @@ def build_dream_pie_chart_html(dreams: list) -> str:
     )
 
 # ==========================================
-# 8. HEADER: GOODVIBE LINKS + 4 LAYER RECHTS IN WORTEN
+# 8. HEADER: GOOD / VIBE UNTEREINANDER LINKS + HAMBURGER-BUTTON (☰) RECHTS
 # ==========================================
-col_logo, col_nav = st.columns([0.27, 0.73], vertical_alignment="center")
+ALL_LAYERS = ["Start", "Tagebuch", "Anschaffungen", "Traumtagebuch"]
+
+if "active_layer" not in st.session_state:
+    st.session_state["active_layer"] = "Start"
+if "nav_menu_open" not in st.session_state:
+    st.session_state["nav_menu_open"] = False
+
+col_logo, col_menu_btn = st.columns([0.82, 0.18], vertical_alignment="center")
 with col_logo:
-    st.markdown('<div class="goodvibe-logo">GoodVibe</div>', unsafe_allow_html=True)
-with col_nav:
-    layer = st.radio(
-        "Layer",
-        ["Start", "Tagebuch", "Anschaffungen", "Traumtagebuch"],
-        horizontal=True,
-        label_visibility="collapsed"
+    st.markdown('<div class="goodvibe-logo-stacked">Good<br>Vibe</div>', unsafe_allow_html=True)
+with col_menu_btn:
+    if st.button("☰", key="hamburger_toggle_btn", help="Layer-Übersicht öffnen"):
+        st.session_state["nav_menu_open"] = not st.session_state["nav_menu_open"]
+        st.rerun()
+
+# Aufklappbare Layer-Übersicht beim Klick auf die drei waagerechten Striche
+if st.session_state["nav_menu_open"]:
+    st.markdown(
+        '<div class="nav-drawer-box"><div class="nav-drawer-title">Layer auswählen</div></div>',
+        unsafe_allow_html=True
     )
+    for layer_name in ALL_LAYERS:
+        is_current = (st.session_state["active_layer"] == layer_name)
+        btn_type = "primary" if is_current else "secondary"
+        if st.button(layer_name, key=f"nav_select_{layer_name}", type=btn_type, use_container_width=True):
+            st.session_state["active_layer"] = layer_name
+            st.session_state["nav_menu_open"] = False
+            st.rerun()
+    st.markdown("<hr style='margin:6px 0 14px 0; border:0; border-top:1px solid rgba(212,175,55,0.5);'>", unsafe_allow_html=True)
+
+layer = st.session_state["active_layer"]
 
 # ==========================================
 # LAYER 1: START (HALBIERTE GOLDENE SONNE & AUFGABEN)
@@ -1559,7 +1592,6 @@ function getBernesePuppySVG(state) {{
     let extraBack = "";
     let extraFront = "";
 
-    // Berner Sennenhund Farben (Jungtier, flauschig, dreifarbig: Schwarz, Rostbraun, Weiß)
     let furBlack = "#1E2022";
     let furRust = "#C86432";
     let furWhite = "#F9F9FB";
@@ -1592,7 +1624,6 @@ function getBernesePuppySVG(state) {{
         extraFront = '<text x="148" y="48" font-size="15">🤝✨</text>';
     }} else if (state === "plant_hide") {{
         bodyClass = "dog-peek";
-        // Üppige Zimmerpflanze im goldenen Topf im Vordergrund, Schwanz wedelt links sichtbar heraus
         extraFront = `
         <g>
             <polygon points="104,76 146,76 140,104 110,104" fill="#B87333" stroke="#D4AF37" stroke-width="1.6"/>
@@ -1629,44 +1660,33 @@ function getBernesePuppySVG(state) {{
         <ellipse cx="104" cy="98" rx="56" ry="7" fill="rgba(212,175,55,0.22)"/>
         ${{extraBack}}
         <g class="${{bodyClass}}">
-            <!-- Buschiger Berner-Schwanz mit weißer Spitze -->
             <g class="${{tailClass}}">
                 <path d="M 64 74 Q 42 54 47 40" stroke="${{furBlack}}" stroke-width="9" stroke-linecap="round" fill="none"/>
                 <path d="M 47 44 Q 45 38 49 35" stroke="${{furWhite}}" stroke-width="8" stroke-linecap="round" fill="none"/>
             </g>
-            <!-- Schwarzer Welpen-Körper -->
             <ellipse cx="92" cy="75" rx="30" ry="19" fill="${{furBlack}}"/>
-            <!-- Weiße Schweizer-Kreuz-Brustzeichnung & Rostbraun am Übergang -->
             <ellipse cx="114" cy="76" rx="12" ry="14" fill="${{furRust}}"/>
             <ellipse cx="116" cy="77" rx="9" ry="12" fill="${{furWhite}}"/>
-            <!-- Hinterbeine (Rostbraun + Weiße Söckchen) -->
             <rect x="69" y="84" width="9" height="11" rx="4" fill="${{furRust}}"/>
             <ellipse cx="73.5" cy="96" rx="5.5" ry="3.8" fill="${{furWhite}}"/>
             <rect x="82" y="85" width="9" height="10" rx="4" fill="${{furBlack}}"/>
             <ellipse cx="86.5" cy="96" rx="5.2" ry="3.6" fill="${{furWhite}}"/>
-            <!-- Vorderbeine (eins animierbar für Pfötchen geben) -->
             <rect x="103" y="85" width="9" height="10" rx="4" fill="${{furRust}}"/>
             <ellipse cx="107.5" cy="96" rx="5.2" ry="3.6" fill="${{furWhite}}"/>
             <g class="${{frontPawClass}}">
                 <rect x="114" y="83" width="9" height="11" rx="4" fill="${{furRust}}"/>
                 <ellipse cx="118.5" cy="95" rx="5.5" ry="3.8" fill="${{furWhite}}"/>
             </g>
-            <!-- Goldenes Halsband -->
             <path d="M 107 62 Q 120 70 130 61" stroke="#FFD700" stroke-width="3.8" fill="none"/>
-            <!-- Welpen-Kopf (Schwarz mit weißer Blesse, weißer Schnauze & rostroten Backen) -->
             <circle cx="123" cy="48" r="19.5" fill="${{furBlack}}"/>
-            <!-- Schlappohren -->
             <ellipse cx="104" cy="48" rx="6.8" ry="14" transform="rotate(14 104 48)" fill="#141517"/>
             <ellipse cx="142" cy="48" rx="6.8" ry="14" transform="rotate(-14 142 48)" fill="#141517"/>
-            <!-- Rostrote Backen -->
             <circle cx="113" cy="55" r="5.5" fill="${{furRust}}"/>
             <circle cx="134" cy="55" r="5.5" fill="${{furRust}}"/>
-            <!-- Weiße Blesse & Schnauze -->
             <path d="M 123 31 C 120 39 117 48 116 56 C 116 62 131 62 131 56 C 130 48 126 39 123 31 Z" fill="${{furWhite}}"/>
             <ellipse cx="124" cy="56" rx="9.5" ry="7" fill="${{furWhite}}"/>
             ${{brows}}
             ${{eyes}}
-            <!-- Schwarze Stupsnase -->
             <ellipse cx="124" cy="52.5" rx="4.3" ry="3" fill="#111"/>
             ${{mouth}}
         </g>
@@ -1720,7 +1740,6 @@ if (mode === "excited_greet") {{
 </html>"""
     components.html(dog_html, height=210)
 
-    # Falls heute schon gefüttert wurde, kann Sophie auf Wunsch auch einen weiteren Trick anschauen
     if has_entry_today and not is_sick:
         if st.button("Kleinen Berner noch ein Kunststück zeigen lassen", key="reroll_trick_btn", use_container_width=True):
             other_tricks = [t for t in ALL_DOG_TRICKS if t != trick_choice]
@@ -1753,7 +1772,7 @@ if (mode === "excited_greet") {{
             if not any([g1.strip(), g2.strip(), g3.strip(), dankbar.strip(), stolz.strip(), ziel.strip()]):
                 st.warning("Bitte fülle mindestens ein Feld aus, bevor du speicherst.")
             else:
-                Priority_new_tricks = ["backflip", "chase", "side_roll", "sit", "paw", "plant_hide"]
+                priority_new_tricks = ["backflip", "chase", "side_roll", "sit", "paw", "plant_hide"]
                 data["journal"][today_str] = {
                     "grund_1": g1.strip(),
                     "grund_2": g2.strip(),
@@ -1762,7 +1781,7 @@ if (mode === "excited_greet") {{
                     "stolz": stolz.strip(),
                     "ziel": ziel.strip()
                 }
-                data["dog"]["today_trick"] = random.choice(Priority_new_tricks)
+                data["dog"]["today_trick"] = random.choice(priority_new_tricks)
                 evaluate_dog_health(data)
                 save_data(data)
                 st.session_state["just_fed_dog"] = True
@@ -1915,7 +1934,6 @@ elif layer == "Traumtagebuch":
     if not data["dreams"]:
         st.info("Noch keine Traumkarten vorhanden. Erschaffe oben deinen ersten Eintrag!")
     else:
-        # Eigenes Abteil für jede der 5 Traumkategorien (stets 3 Karten pro Reihe)
         for cat in DREAM_CATEGORIES:
             cat_dreams = [d for d in data["dreams"] if d.get("category") == cat]
             meta = DREAM_CATEGORY_META[cat]
@@ -1931,7 +1949,6 @@ elif layer == "Traumtagebuch":
                 st.caption(f"Noch keine Träume in der Kategorie „{cat}“.")
                 continue
 
-            # In 3er-Reihen aufteilen
             for row_start in range(0, len(cat_dreams), 3):
                 row_chunk = cat_dreams[row_start:row_start + 3]
                 cols = st.columns(3)
@@ -1944,9 +1961,7 @@ elif layer == "Traumtagebuch":
                             if st.button("Öffnen", key=f"open_{drm['id']}"):
                                 show_dream_dialog(drm)
                         else:
-                            # Leerer Platzhalter, damit auch 1 oder 2 Karten exakt 1/3 Breite behalten
                             st.markdown('<div class="dream-grid-marker" style="height:1px;"></div>', unsafe_allow_html=True)
 
-        # Übersichtliches Kreisdiagramm ganz unten
         st.markdown('<div class="gold-section-title">Traum-Statistik</div>', unsafe_allow_html=True)
         st.markdown(build_dream_pie_chart_html(data["dreams"]), unsafe_allow_html=True)
