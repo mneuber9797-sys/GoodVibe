@@ -351,7 +351,6 @@ div[data-testid="stCheckbox"] {{
     box-shadow: 0 0 12px rgba(212, 175, 55, 0.55) !important;
 }}
 
-/* Aktiver Layer im Hamburger-Menü golden hervorgehoben */
 .stButton > button[kind="primary"] {{
     background: linear-gradient(135deg, rgba(212, 175, 55, 0.42) 0%, rgba(150, 108, 12, 0.32) 100%) !important;
     border: 1.8px solid #FFE8A3 !important;
@@ -373,7 +372,7 @@ div[role="dialog"] h1, div[role="dialog"] h2, div[role="dialog"] h3, div[role="d
 }}
 
 /* =====================================================
-   AUFGEHENDE HALBIERTE GOLD-SONNE (STARTSEITE)
+   1. AUFGEHENDE HALBIERTE GOLD-SONNE (SKALIERT & ZENTRIERT)
    ===================================================== */
 @keyframes slowSunRotate {{
     0% {{ transform: rotate(0deg); }}
@@ -384,53 +383,68 @@ div[role="dialog"] h1, div[role="dialog"] h2, div[role="dialog"] h3, div[role="d
     100% {{ transform: rotate(0deg); }}
 }}
 @keyframes sunFlashBurst {{
-    0% {{ filter: brightness(1) drop-shadow(0 0 8px rgba(255,215,0,0.4)); transform: scale(0.97); }}
-    35% {{ filter: brightness(2.1) drop-shadow(0 0 42px rgba(255,244,180,1)); transform: scale(1.03); }}
-    100% {{ filter: brightness(1.08) drop-shadow(0 0 18px rgba(212,175,55,0.65)); transform: scale(1); }}
+    0% {{ filter: brightness(1) drop-shadow(0 0 8px rgba(255,215,0,0.4)); transform: scale(0.98); }}
+    35% {{ filter: brightness(2.05) drop-shadow(0 0 40px rgba(255,244,180,1)); transform: scale(1.02); }}
+    100% {{ filter: brightness(1.06) drop-shadow(0 0 18px rgba(212,175,55,0.65)); transform: scale(1); }}
 }}
 @keyframes quoteFadeIn {{
-    0% {{ opacity: 0; transform: translateY(8px); }}
+    0% {{ opacity: 0; transform: translateY(6px); }}
     100% {{ opacity: 1; transform: translateY(0); }}
 }}
 
 .sun-horizon-wrapper {{
     position: relative;
     width: 100%;
-    margin-top: 4px;
-    margin-bottom: 6px;
+    height: 234px;
+    margin-top: 2px;
+    margin-bottom: 10px;
     border-bottom: 2.5px solid #F3D078;
     box-shadow: 0 6px 16px -6px rgba(243, 208, 120, 0.7);
     overflow: hidden;
-    text-align: center;
+    box-sizing: border-box;
 }}
 .sun-flash-active {{
-    animation: sunFlashBurst 1.35s ease-out forwards;
+    animation: sunFlashBurst 1.3s ease-out forwards;
 }}
 .sun-rotator-outer {{
-    transform-origin: 200px 210px;
+    transform-origin: 200px 232px;
     animation: slowSunRotate 46s linear infinite;
 }}
 .sun-rotator-inner {{
-    transform-origin: 200px 210px;
+    transform-origin: 200px 232px;
     animation: slowSunRotateReverse 32s linear infinite;
 }}
-.sun-quote-overlay {{
+
+/* Saubere Zentrierung über Flexbox-Overlay statt left:50% + transform (verhindert Herauslaufen rechts) */
+.sun-overlay-layer {{
     position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 86%;
-    max-width: 380px;
-    background: radial-gradient(ellipse at center, rgba(6, 38, 36, 0.88) 0%, rgba(5, 30, 28, 0.72) 85%, transparent 100%);
-    border-top: 1px solid rgba(255, 232, 163, 0.55);
-    border-radius: 90px 90px 12px 12px;
-    padding: 12px 16px 8px 16px;
-    animation: quoteFadeIn 0.9s ease-out forwards;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 14px 8px 14px;
+    box-sizing: border-box;
+    pointer-events: none;
+}}
+.sun-quote-box {{
+    width: 68%;
+    max-width: 265px;
+    box-sizing: border-box;
+    background: radial-gradient(ellipse at 50% 62%, rgba(6, 38, 36, 0.9) 0%, rgba(5, 30, 28, 0.76) 82%, rgba(5, 30, 28, 0.15) 100%);
+    border-top: 1px solid rgba(255, 232, 163, 0.6);
+    border-radius: 95px 95px 12px 12px;
+    padding: 10px 14px 7px 14px;
+    text-align: center;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    animation: quoteFadeIn 0.85s ease-out forwards;
 }}
 .sun-quote-num {{
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1.8px;
     color: #F3D078 !important;
     font-weight: 700;
     margin-bottom: 3px;
@@ -438,29 +452,191 @@ div[role="dialog"] h1, div[role="dialog"] h2, div[role="dialog"] h3, div[role="d
 .sun-quote-body {{
     font-family: 'Playfair Display', serif;
     font-style: italic;
-    font-size: 0.96rem;
-    line-height: 1.42;
     color: #FFF6D1 !important;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    margin: 0;
 }}
 .sun-tap-hint {{
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(6, 38, 36, 0.78);
-    border: 1px solid #F3D078;
+    background: rgba(6, 38, 36, 0.84);
+    border: 1.2px solid #F3D078;
     border-radius: 20px;
-    padding: 4px 14px;
+    padding: 6px 15px;
+    margin-bottom: 10px;
     font-size: 0.78rem;
     font-weight: 700;
     color: #FFE8A3 !important;
-    letter-spacing: 0.6px;
-    box-shadow: 0 0 12px rgba(212,175,55,0.45);
+    letter-spacing: 0.4px;
+    text-align: center;
+    max-width: 82%;
+    box-sizing: border-box;
+    box-shadow: 0 0 14px rgba(212,175,55,0.45);
+}}
+
+/* Unsichtbarer Klick-Button direkt auf der Sonne (wenn noch nicht enthüllt) */
+div[data-testid="stColumn"]:has(.sun-clickable) div.stButton,
+div[data-testid="column"]:has(.sun-clickable) div.stButton {{
+    margin-top: -250px !important;
+    height: 234px !important;
+    margin-bottom: 12px !important;
+    position: relative;
+    z-index: 6;
+}}
+div[data-testid="stColumn"]:has(.sun-clickable) div.stButton > button,
+div[data-testid="column"]:has(.sun-clickable) div.stButton > button {{
+    width: 100% !important;
+    height: 234px !important;
+    opacity: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
 }}
 
 /* =====================================================
-   TRAUMTAGEBUCH: IMMER 3 KARTEN PRO REIHE + KLICKBAR
+   2. ORDENTLICHE TAGEBUCH-DOKUMENTATION (ABSTÄNDE & STRUKTUR)
+   ===================================================== */
+.journal-day-card {{
+    background: rgba(5, 34, 32, 0.82);
+    border: 1.5px solid rgba(212, 175, 55, 0.75);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.28);
+}}
+.journal-day-header {{
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 16px;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.2) 0%, rgba(10, 56, 53, 0.4) 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #FFE8A3 !important;
+}}
+.journal-day-header::-webkit-details-marker {{
+    display: none;
+}}
+.journal-day-hint {{
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #CFE4E2 !important;
+}}
+.journal-day-body {{
+    padding: 16px 16px 18px 16px;
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+}}
+.journal-qa-block {{
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}}
+.journal-qa-block:last-child {{
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}}
+.journal-q-label {{
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: #F3D078 !important;
+    margin-bottom: 9px;
+}}
+.journal-a-item {{
+    background: rgba(4, 25, 23, 0.65);
+    border-left: 3px solid #D4AF37;
+    border-radius: 7px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 0.93rem;
+    line-height: 1.48;
+    color: #FFFFFF !important;
+}}
+.journal-a-item:last-child {{
+    margin-bottom: 0;
+}}
+.journal-bullet {{
+    color: #FFE8A3 !important;
+    font-weight: 700;
+    margin-right: 6px;
+}}
+.journal-a-box {{
+    background: rgba(4, 25, 23, 0.65);
+    border-left: 3px solid #D4AF37;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    color: #FFFFFF !important;
+}}
+
+/* =====================================================
+   3. ANSCHAFFUNGEN: DIREKT ANWÄHLBAR & ABWÄHLBAR PER KLICK
+   ===================================================== */
+.wish-selected, .wish-active, .wish-disabled {{
+    height: 92px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 14px;
+    padding: 12px 15px;
+}}
+.wish-selected {{
+    background: linear-gradient(135deg, rgba(78, 60, 14, 0.9) 0%, rgba(18, 68, 64, 0.92) 100%);
+    border: 2.5px solid #FFD97D;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+    color: #FFFFFF !important;
+}}
+.wish-active {{
+    background: rgba(6, 40, 38, 0.82);
+    border: 1.5px solid #D4AF37;
+    color: #FFFFFF !important;
+}}
+.wish-disabled {{
+    background: rgba(6, 32, 30, 0.5);
+    border: 1.5px dashed rgba(255, 255, 255, 0.25);
+    margin-bottom: 10px;
+    opacity: 0.55;
+    color: #CFE0DF !important;
+}}
+.wish-title-ellipsis {{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+}}
+
+/* Unsichtbarer Klick-Overlay für an- und abwählbare Anschaffungen */
+div[data-testid="stColumn"]:has(.wish-card-clickable),
+div[data-testid="column"]:has(.wish-card-clickable) {{
+    margin-bottom: 10px !important;
+}}
+div[data-testid="stColumn"]:has(.wish-card-clickable) div.stButton,
+div[data-testid="column"]:has(.wish-card-clickable) div.stButton {{
+    margin-top: -108px !important;
+    height: 92px !important;
+    position: relative;
+    z-index: 5;
+}}
+div[data-testid="stColumn"]:has(.wish-card-clickable) div.stButton > button,
+div[data-testid="column"]:has(.wish-card-clickable) div.stButton > button {{
+    width: 100% !important;
+    height: 92px !important;
+    opacity: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+}}
+
+/* =====================================================
+   4. TRAUMTAGEBUCH: IMMER 3 KARTEN PRO REIHE + KLICKBAR
    ===================================================== */
 div[data-testid="stHorizontalBlock"]:has(.dream-grid-marker) {{
     display: flex !important;
@@ -492,7 +668,7 @@ div[data-testid="stHorizontalBlock"]:has(.dream-grid-marker) > div[data-testid="
 
 div[data-testid="stColumn"]:has(.dream-card-slot) div.stButton,
 div[data-testid="column"]:has(.dream-card-slot) div.stButton {{
-    margin-top: -158px !important;
+    margin-top: -170px !important;
     height: 154px !important;
     position: relative;
     z-index: 5;
@@ -508,7 +684,7 @@ div[data-testid="column"]:has(.dream-card-slot) div.stButton > button {{
     cursor: pointer !important;
 }}
 
-/* Hinweisboxen & Anschaffungen */
+/* Hinweisboxen */
 div[data-testid="stAlert"] {{
     background-color: rgba(7, 46, 43, 0.82) !important;
     border: 1px solid #D4AF37 !important;
@@ -516,33 +692,6 @@ div[data-testid="stAlert"] {{
 }}
 div[data-testid="stAlert"] p {{ color: #FFFFFF !important; }}
 div[data-testid="stCaptionContainer"] p {{ color: #D7ECEB !important; }}
-
-.wish-selected {{
-    background: linear-gradient(135deg, rgba(64, 50, 12, 0.85) 0%, rgba(18, 68, 64, 0.88) 100%);
-    border: 2.5px solid #FFD97D;
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
-    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
-    color: #FFFFFF !important;
-}}
-.wish-disabled {{
-    background: rgba(6, 32, 30, 0.52);
-    border: 1.5px dashed rgba(255, 255, 255, 0.25);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
-    opacity: 0.55;
-    color: #CFE0DF !important;
-}}
-.wish-active {{
-    background: rgba(6, 40, 38, 0.78);
-    border: 1.5px solid #D4AF37;
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
-    color: #FFFFFF !important;
-}}
 
 @keyframes sparkleBurst {{
     0% {{ transform: translate(-50%, -50%) scale(0.3); opacity: 1; }}
@@ -1041,41 +1190,61 @@ if st.session_state.get("trigger_sparkle"):
 # ==========================================
 def build_rising_sun_html(revealed_today: bool, quote_num: int, quote_text: str, flash: bool) -> str:
     flash_cls = "sun-flash-active" if flash else ""
+    clickable_cls = "" if revealed_today else "sun-clickable"
+
     rays_outer = []
     for deg in range(0, 360, 15):
         rad = math.radians(deg)
-        x1 = 200 + 128 * math.cos(rad)
-        y1 = 210 + 128 * math.sin(rad)
-        x2 = 200 + 178 * math.cos(rad)
-        y2 = 210 + 178 * math.sin(rad)
+        x1 = 200 + 166 * math.cos(rad)
+        y1 = 232 + 166 * math.sin(rad)
+        x2 = 200 + 216 * math.cos(rad)
+        y2 = 232 + 216 * math.sin(rad)
         width = "3.2" if deg % 30 == 0 else "1.6"
-        rays_outer.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="url(#sunRayGrad)" stroke-width="{width}" stroke-linecap="round"/>')
+        rays_outer.append(
+            f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+            f'stroke="url(#sunRayGrad)" stroke-width="{width}" stroke-linecap="round"/>'
+        )
 
     ornament_petals = []
-    for deg in range(0, 360, 20):
+    for deg in range(0, 360, 18):
         ornament_petals.append(
-            f'<g transform="rotate({deg} 200 210)">'
-            f'<path d="M 200 84 C 208 102 208 116 200 128 C 192 116 192 102 200 84 Z" fill="none" stroke="#FFF3B8" stroke-width="1.3" opacity="0.85"/>'
-            f'<circle cx="200" cy="76" r="2.6" fill="#FFE89C"/>'
+            f'<g transform="rotate({deg} 200 232)">'
+            f'<path d="M 200 72 C 208 90 208 106 200 118 C 192 106 192 90 200 72 Z" '
+            f'fill="none" stroke="#FFF3B8" stroke-width="1.3" opacity="0.85"/>'
+            f'<circle cx="200" cy="64" r="2.6" fill="#FFE89C"/>'
             f'</g>'
         )
 
     if revealed_today:
         escaped_q = html_lib.escape(quote_text)
+        q_len = len(quote_text)
+        if q_len <= 80:
+            f_size, l_height = "0.92rem", "1.38"
+        elif q_len <= 108:
+            f_size, l_height = "0.84rem", "1.34"
+        else:
+            f_size, l_height = "0.77rem", "1.30"
+
         inner_overlay = (
-            f'<div class="sun-quote-overlay">'
+            f'<div class="sun-overlay-layer">'
+            f'<div class="sun-quote-box">'
             f'<div class="sun-quote-num">Spruch #{quote_num}</div>'
-            f'<div class="sun-quote-body">„{escaped_q}“</div>'
+            f'<p class="sun-quote-body" style="font-size:{f_size}; line-height:{l_height};">„{escaped_q}“</p>'
+            f'</div>'
             f'</div>'
         )
     else:
-        inner_overlay = '<div class="sun-tap-hint">Sonne antippen für deinen heutigen Spruch</div>'
+        inner_overlay = (
+            '<div class="sun-overlay-layer">'
+            '<div class="sun-tap-hint">Sonne antippen für deinen heutigen Spruch</div>'
+            '</div>'
+        )
 
     return (
-        f'<div class="sun-horizon-wrapper {flash_cls}">'
-        f'<svg viewBox="0 0 400 212" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">'
+        f'<div class="sun-horizon-wrapper {flash_cls} {clickable_cls}">'
+        f'<svg viewBox="0 0 400 234" preserveAspectRatio="xMidYMax meet" width="100%" height="231" xmlns="http://www.w3.org/2000/svg">'
         f'<defs>'
-        f'<radialGradient id="sunCoreGrad" cx="50%" cy="100%" r="75%">'
+        f'<radialGradient id="sunCoreGrad" cx="50%" cy="100%" r="78%">'
         f'<stop offset="0%" stop-color="#FFFCE0"/>'
         f'<stop offset="38%" stop-color="#F7D060"/>'
         f'<stop offset="78%" stop-color="#C9931E"/>'
@@ -1086,19 +1255,19 @@ def build_rising_sun_html(revealed_today: bool, quote_num: int, quote_text: str,
         f'<stop offset="60%" stop-color="#E5B946"/>'
         f'<stop offset="100%" stop-color="#9A6C10" stop-opacity="0.2"/>'
         f'</linearGradient>'
-        f'<clipPath id="horizonClip"><rect x="0" y="0" width="400" height="210"/></clipPath>'
+        f'<clipPath id="horizonClip"><rect x="0" y="0" width="400" height="232"/></clipPath>'
         f'</defs>'
         f'<g clip-path="url(#horizonClip)">'
-        f'<circle cx="200" cy="210" r="185" fill="url(#sunCoreGrad)" opacity="0.14"/>'
+        f'<circle cx="200" cy="232" r="210" fill="url(#sunCoreGrad)" opacity="0.14"/>'
         f'<g class="sun-rotator-outer">{"".join(rays_outer)}</g>'
         f'<g class="sun-rotator-inner">{"".join(ornament_petals)}'
-        f'<circle cx="200" cy="210" r="126" fill="none" stroke="#FFE9A3" stroke-width="1.6" stroke-dasharray="5 5"/>'
+        f'<circle cx="200" cy="232" r="160" fill="none" stroke="#FFE9A3" stroke-width="1.6" stroke-dasharray="5 5"/>'
         f'</g>'
-        f'<circle cx="200" cy="210" r="112" fill="url(#sunCoreGrad)" stroke="#FFF4BE" stroke-width="2.2"/>'
-        f'<circle cx="200" cy="210" r="96" fill="none" stroke="#8C5E0A" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>'
-        f'<circle cx="200" cy="210" r="82" fill="none" stroke="#FFF6CC" stroke-width="1.1" opacity="0.65"/>'
+        f'<circle cx="200" cy="232" r="146" fill="url(#sunCoreGrad)" stroke="#FFF4BE" stroke-width="2.4"/>'
+        f'<circle cx="200" cy="232" r="128" fill="none" stroke="#8C5E0A" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>'
+        f'<circle cx="200" cy="232" r="112" fill="none" stroke="#FFF6CC" stroke-width="1.1" opacity="0.65"/>'
         f'</g>'
-        f'<line x1="8" y1="210.5" x2="392" y2="210.5" stroke="#FFF3B8" stroke-width="3"/>'
+        f'<line x1="4" y1="232.5" x2="396" y2="232.5" stroke="#FFF3B8" stroke-width="3"/>'
         f'</svg>'
         f'{inner_overlay}'
         f'</div>'
@@ -1365,7 +1534,6 @@ with col_menu_btn:
         st.session_state["nav_menu_open"] = not st.session_state["nav_menu_open"]
         st.rerun()
 
-# Aufklappbare Layer-Übersicht beim Klick auf die drei waagerechten Striche
 if st.session_state["nav_menu_open"]:
     st.markdown(
         '<div class="nav-drawer-box"><div class="nav-drawer-title">Layer auswählen</div></div>',
@@ -1398,16 +1566,17 @@ if layer == "Start":
         quote_text=QUOTES[curr_idx],
         flash=just_flashed
     )
-    st.markdown(sun_html, unsafe_allow_html=True)
 
-    if not revealed_today:
-        if st.button("Aufgehende Sonne erleuchten & heutigen Spruch offenbaren", key="reveal_sun_btn", use_container_width=True):
-            next_idx = (q_state.get("current_index", -1) + 1) % len(QUOTES)
-            data["quote_state"]["current_index"] = next_idx
-            data["quote_state"]["last_revealed_date"] = today_str
-            save_data(data)
-            st.session_state["sun_flash"] = True
-            st.rerun()
+    with st.columns(1)[0]:
+        st.markdown(sun_html, unsafe_allow_html=True)
+        if not revealed_today:
+            if st.button("Spruch des Tages enthüllen", key="reveal_sun_btn", use_container_width=True):
+                next_idx = (q_state.get("current_index", -1) + 1) % len(QUOTES)
+                data["quote_state"]["current_index"] = next_idx
+                data["quote_state"]["last_revealed_date"] = today_str
+                save_data(data)
+                st.session_state["sun_flash"] = True
+                st.rerun()
 
     st.markdown('<div class="gold-section-title">Meine Aufgaben & Notizen</div>', unsafe_allow_html=True)
 
@@ -1471,14 +1640,17 @@ elif layer == "Tagebuch":
     is_sick = data["dog"].get("is_sick", False)
     rec_streak = data["dog"].get("recovery_streak", 0)
     just_fed = st.session_state.pop("just_fed_dog", False)
+    just_rerolled = st.session_state.pop("just_rerolled_trick", False)
 
     if is_sick:
         dog_mode = "sick_half_bone" if (just_fed or has_entry_today) else "sick_sad"
     else:
         if just_fed:
-            dog_mode = "eat_and_play"
+            dog_mode = "eat_twice_then_normal"
+        elif just_rerolled:
+            dog_mode = "trick_twice_then_normal"
         elif has_entry_today:
-            dog_mode = data["dog"].get("today_trick", "backflip")
+            dog_mode = "normal_idle"
         else:
             dog_mode = "excited_greet"
 
@@ -1516,6 +1688,10 @@ body {{
     0%, 100% {{ transform: rotate(-24deg); }}
     50% {{ transform: rotate(26deg); }}
 }}
+@keyframes wagCalm {{
+    0%, 100% {{ transform: rotate(-10deg); }}
+    50% {{ transform: rotate(12deg); }}
+}}
 @keyframes happyBounce {{
     0%, 100% {{ transform: translateY(0px); }}
     50% {{ transform: translateY(-7px); }}
@@ -1537,9 +1713,9 @@ body {{
     60% {{ transform: translateX(-14px) rotate(-180deg) scaleY(0.95); }}
     85% {{ transform: translateX(6px) rotate(-350deg) scaleY(1); }}
 }}
-@keyframes sitBounce {{
-    0%, 100% {{ transform: translateY(3px) rotate(-8deg); }}
-    50% {{ transform: translateY(1px) rotate(-11deg); }}
+@keyframes sitAction {{
+    0%, 100% {{ transform: translateY(0px) rotate(0deg); }}
+    40%, 75% {{ transform: translateY(4px) rotate(-11deg); }}
 }}
 @keyframes pawWave {{
     0%, 100% {{ transform: rotate(0deg) translateY(0); }}
@@ -1551,7 +1727,7 @@ body {{
 }}
 @keyframes breatheSlow {{
     0%, 100% {{ transform: scale(1); }}
-    50% {{ transform: scale(1.03); }}
+    50% {{ transform: scale(1.035); }}
 }}
 @keyframes munchBone {{
     0%, 100% {{ transform: scale(1) rotate(0deg); }}
@@ -1559,19 +1735,25 @@ body {{
 }}
 @keyframes plantPeek {{
     0%, 100% {{ transform: translateX(0px); }}
-    50% {{ transform: translateX(7px); }}
+    50% {{ transform: translateX(8px); }}
 }}
+
 .tail-happy {{ transform-origin: 64px 74px; animation: wagFast 0.25s infinite ease-in-out; }}
+.tail-calm {{ transform-origin: 64px 74px; animation: wagCalm 0.9s infinite ease-in-out; }}
 .dog-bounce {{ animation: happyBounce 0.55s infinite ease-in-out; }}
-.dog-backflip {{ transform-origin: 102px 68px; animation: backflipAnim 1.45s infinite ease-in-out; }}
-.dog-chase {{ transform-origin: 102px 72px; animation: spinTail 1.25s infinite linear; }}
-.dog-sideroll {{ transform-origin: 102px 74px; animation: sideRollAnim 2.1s infinite ease-in-out; }}
-.dog-sit {{ transform-origin: 85px 88px; animation: sitBounce 1.2s infinite ease-in-out; }}
-.paw-give {{ transform-origin: 114px 80px; animation: pawWave 0.6s infinite ease-in-out; }}
-.dog-maennchen {{ transform-origin: 96px 90px; animation: standUp 1.1s infinite ease-in-out; }}
-.dog-sleep {{ animation: breatheSlow 2.4s infinite ease-in-out; }}
-.dog-peek {{ animation: plantPeek 1.8s infinite ease-in-out; }}
 .bone-anim {{ animation: munchBone 0.42s infinite ease-in-out; transform-origin: center; }}
+
+/* Alle Tricks nach dem Knochen laufen exakt 2-mal (iteration-count: 2) */
+.dog-backflip {{ transform-origin: 102px 68px; animation: backflipAnim 1.4s ease-in-out 2 forwards; }}
+.dog-chase {{ transform-origin: 102px 72px; animation: spinTail 1.25s linear 2 forwards; }}
+.dog-sideroll {{ transform-origin: 102px 74px; animation: sideRollAnim 1.8s ease-in-out 2 forwards; }}
+.dog-sit {{ transform-origin: 85px 88px; animation: sitAction 1.3s ease-in-out 2 forwards; }}
+.dog-sit-pose {{ transform-origin: 85px 88px; transform: translateY(3px) rotate(-9deg); }}
+.paw-give {{ transform-origin: 114px 80px; animation: pawWave 1.1s ease-in-out 2 forwards; }}
+.dog-maennchen {{ transform-origin: 96px 90px; animation: standUp 1.2s ease-in-out 2 forwards; }}
+.dog-sleep {{ animation: breatheSlow 1.9s ease-in-out 2 forwards; }}
+.dog-peek {{ animation: plantPeek 1.7s ease-in-out 2 forwards; }}
+.dog-toy-twice {{ animation: happyBounce 1.05s ease-in-out 2 forwards; }}
 </style>
 </head>
 <body>
@@ -1585,11 +1767,23 @@ const mode = "{dog_mode}";
 const trick = "{trick_choice}";
 const recStreak = {rec_streak};
 
+// Exakte Dauer für 2 Wiederholungen (2 * Einzelanimation in ms)
+const trickTwoCycleMs = {{
+    "backflip": 2800,
+    "chase": 2500,
+    "side_roll": 3600,
+    "sit": 2600,
+    "paw": 2200,
+    "plant_hide": 3400,
+    "toy": 2100,
+    "sleep": 3800,
+    "maennchen": 2400
+}};
+
 function getBernesePuppySVG(state) {{
     let bodyClass = "";
     let tailClass = "tail-happy";
     let frontPawClass = "";
-    let extraBack = "";
     let extraFront = "";
 
     let furBlack = "#1E2022";
@@ -1600,7 +1794,11 @@ function getBernesePuppySVG(state) {{
     let brows = '<ellipse cx="116" cy="40.5" rx="3.5" ry="2" fill="' + furRust + '"/><ellipse cx="131" cy="40.5" rx="3.5" ry="2" fill="' + furRust + '"/>';
     let mouth = '<path d="M 119 57 Q 124 62 129 57" stroke="#1E2022" stroke-width="1.8" fill="none"/><path d="M 122 59 Q 124 66 127 59" fill="#FF8598"/>';
 
-    if (state === "excited") {{
+    if (state === "normal") {{
+        // Ruhige, normale Ausgangsposition
+        bodyClass = "";
+        tailClass = "tail-calm";
+    }} else if (state === "excited") {{
         bodyClass = "dog-bounce";
         extraFront = '<text x="148" y="30" font-size="16">💛</text><text x="38" y="34" font-size="14">✨</text>';
     }} else if (state === "eating") {{
@@ -1619,7 +1817,7 @@ function getBernesePuppySVG(state) {{
         bodyClass = "dog-sit";
         extraFront = '<text x="148" y="34" font-size="15">🐾</text>';
     }} else if (state === "paw") {{
-        bodyClass = "dog-sit";
+        bodyClass = "dog-sit-pose";
         frontPawClass = "paw-give";
         extraFront = '<text x="148" y="48" font-size="15">🤝✨</text>';
     }} else if (state === "plant_hide") {{
@@ -1635,7 +1833,7 @@ function getBernesePuppySVG(state) {{
             <path d="M 128 74 C 154 68 166 52 158 40 C 145 44 134 58 128 74 Z" fill="#196E4D" stroke="#36A87B" stroke-width="1.1"/>
         </g>`;
     }} else if (state === "toy") {{
-        bodyClass = "dog-bounce";
+        bodyClass = "dog-toy-twice";
         extraFront = '<circle cx="158" cy="84" r="10" fill="#FF6F91" stroke="#F3D078" stroke-width="2"/><path d="M 151 79 Q 158 89 165 79" stroke="#FFF" stroke-width="1.5" fill="none"/>';
     }} else if (state === "sleep") {{
         bodyClass = "dog-sleep";
@@ -1658,7 +1856,6 @@ function getBernesePuppySVG(state) {{
 
     return `<svg width="225" height="115" viewBox="0 0 225 115">
         <ellipse cx="104" cy="98" rx="56" ry="7" fill="rgba(212,175,55,0.22)"/>
-        ${{extraBack}}
         <g class="${{bodyClass}}">
             <g class="${{tailClass}}">
                 <path d="M 64 74 Q 42 54 47 40" stroke="${{furBlack}}" stroke-width="9" stroke-linecap="round" fill="none"/>
@@ -1706,25 +1903,40 @@ const trickLabels = {{
     "paw": "Wie süß – er hebt seine weiße Pfote und gibt dir Pfötchen!",
     "plant_hide": "Haha! Er versteckt sich hinter der Pflanze, aber sein wedelnder Schwanz verrät ihn!",
     "toy": "Er hat seinen Knochen verputzt und spielt mit seinem Ball!",
-    "sleep": "Satt und zufrieden macht dein kleiner Berner jetzt ein Nickerchen.",
+    "sleep": "Satt und zufrieden macht dein kleiner Berner kurz die Augen zu.",
     "maennchen": "Er macht stolz Männchen für dich!"
 }};
+
+function playTrickTwiceThenNormal() {{
+    const chosen = trickLabels[trick] ? trick : "backflip";
+    const waitMs = trickTwoCycleMs[chosen] || 2800;
+    scene.innerHTML = getBernesePuppySVG(chosen);
+    caption.innerText = trickLabels[chosen];
+    badge.innerText = "Heutiger Eintrag gespeichert";
+
+    setTimeout(() => {{
+        scene.innerHTML = getBernesePuppySVG("normal");
+        caption.innerText = "Dein kleiner Berner ist satt, zufrieden und wieder in seiner Ausgangsposition.";
+        badge.innerText = "Heutiger Eintrag gespeichert";
+    }}, waitMs);
+}}
 
 if (mode === "excited_greet") {{
     scene.innerHTML = getBernesePuppySVG("excited");
     caption.innerText = "Dein kleiner Berner Sennenhund freut sich riesig, dich zu sehen!";
     badge.innerText = "Schreib deinen heutigen Eintrag, um ihm seinen Knochen zu geben.";
-}} else if (mode === "eat_and_play") {{
+}} else if (mode === "eat_twice_then_normal") {{
     scene.innerHTML = getBernesePuppySVG("eating");
     caption.innerText = "Knochen-Zeit! Dein Berner-Welpe verputzt genüsslich seine Belohnung...";
     badge.innerText = "Danke für deinen heutigen Eintrag!";
     setTimeout(() => {{
-        scene.innerHTML = getBernesePuppySVG(trick);
-        caption.innerText = trickLabels[trick] || trickLabels["backflip"];
-    }}, 3000);
-}} else if (trickLabels[mode]) {{
-    scene.innerHTML = getBernesePuppySVG(mode);
-    caption.innerText = trickLabels[mode];
+        playTrickTwiceThenNormal();
+    }}, 2700);
+}} else if (mode === "trick_twice_then_normal") {{
+    playTrickTwiceThenNormal();
+}} else if (mode === "normal_idle") {{
+    scene.innerHTML = getBernesePuppySVG("normal");
+    caption.innerText = "Dein kleiner Berner steht entspannt und zufrieden auf seinem Platz.";
     badge.innerText = "Heutiger Eintrag gespeichert";
 }} else if (mode === "sick_sad") {{
     scene.innerHTML = getBernesePuppySVG("sick_sad");
@@ -1745,6 +1957,7 @@ if (mode === "excited_greet") {{
             other_tricks = [t for t in ALL_DOG_TRICKS if t != trick_choice]
             data["dog"]["today_trick"] = random.choice(other_tricks)
             save_data(data)
+            st.session_state["just_rerolled_trick"] = True
             st.rerun()
 
     existing = data["journal"].get(today_str, {})
@@ -1800,27 +2013,55 @@ if (mode === "excited_greet") {{
         current_ym = get_month_key()
         for ym, dates_in_month in months_map.items():
             label_prefix = "Aktueller Monat: " if ym == current_ym else ""
-            with st.expander(f"{label_prefix}{format_month_de(ym)} ({len(dates_in_month)} Einträge)", expanded=False):
-                for d_key in dates_in_month:
+            count_word = "1 Eintrag" if len(dates_in_month) == 1 else f"{len(dates_in_month)} Einträge"
+            with st.expander(f"{label_prefix}{format_month_de(ym)} ({count_word})", expanded=False):
+                for idx_d, d_key in enumerate(dates_in_month):
                     entry = data["journal"][d_key]
                     d_nice = date.fromisoformat(d_key).strftime("%d.%m.%Y")
+                    v_g1 = html_lib.escape(entry.get("grund_1") or "–")
+                    v_g2 = html_lib.escape(entry.get("grund_2") or "–")
+                    v_g3 = html_lib.escape(entry.get("grund_3") or "–")
+                    v_dankbar = html_lib.escape(entry.get("dankbar") or "–")
+                    v_stolz = html_lib.escape(entry.get("stolz") or "–")
+                    v_ziel = html_lib.escape(entry.get("ziel") or "–")
+                    open_attr = " open" if idx_d == 0 else ""
+
                     entry_html = (
-                        f'<div class="gold-card" style="padding:12px 14px; margin-bottom:10px;">'
-                        f'<div style="color:#FFE8A3; font-weight:700; margin-bottom:6px; border-bottom:1px solid rgba(212,175,55,0.35); padding-bottom:4px;">{d_nice}</div>'
-                        f'<div style="color:#FFFFFF;"><b>Schöner Tag weil:</b> 1) {html_lib.escape(entry.get("grund_1","-"))} | 2) {html_lib.escape(entry.get("grund_2","-"))} | 3) {html_lib.escape(entry.get("grund_3","-"))}</div>'
-                        f'<div style="color:#FFFFFF;"><b>Dankbar für:</b> {html_lib.escape(entry.get("dankbar","-"))}</div>'
-                        f'<div style="color:#FFFFFF;"><b>Stolz auf gestern:</b> {html_lib.escape(entry.get("stolz","-"))}</div>'
-                        f'<div style="color:#FFFFFF;"><b>Tagesziel:</b> {html_lib.escape(entry.get("ziel","-"))}</div>'
+                        f'<details class="journal-day-card"{open_attr}>'
+                        f'<summary class="journal-day-header">'
+                        f'<span>Tagebucheintrag vom {d_nice}</span>'
+                        f'<span class="journal-day-hint">Details ▾</span>'
+                        f'</summary>'
+                        f'<div class="journal-day-body">'
+                        f'<div class="journal-qa-block">'
+                        f'<div class="journal-q-label">Warum wird heute ein schöner Tag?</div>'
+                        f'<div class="journal-a-item"><span class="journal-bullet">1.</span>{v_g1}</div>'
+                        f'<div class="journal-a-item"><span class="journal-bullet">2.</span>{v_g2}</div>'
+                        f'<div class="journal-a-item"><span class="journal-bullet">3.</span>{v_g3}</div>'
                         f'</div>'
+                        f'<div class="journal-qa-block">'
+                        f'<div class="journal-q-label">Wofür ich aktuell sehr dankbar bin</div>'
+                        f'<div class="journal-a-box">{v_dankbar}</div>'
+                        f'</div>'
+                        f'<div class="journal-qa-block">'
+                        f'<div class="journal-q-label">Was mich gestern stolz auf mich gemacht hat</div>'
+                        f'<div class="journal-a-box">{v_stolz}</div>'
+                        f'</div>'
+                        f'<div class="journal-qa-block">'
+                        f'<div class="journal-q-label">Mein persönliches Ziel für heute</div>'
+                        f'<div class="journal-a-box">{v_ziel}</div>'
+                        f'</div>'
+                        f'</div>'
+                        f'</details>'
                     )
                     st.markdown(entry_html, unsafe_allow_html=True)
 
 # ==========================================
-# LAYER 3: LISTE FÜR ANSCHAFFUNGEN
+# LAYER 3: LISTE FÜR ANSCHAFFUNGEN (ANWÄHLEN & ABWÄHLEN)
 # ==========================================
 elif layer == "Anschaffungen":
     st.markdown('<div class="gold-section-title">Liste für Anschaffungen</div>', unsafe_allow_html=True)
-    st.caption("Gönn dir jeden Monat genau eine besondere Sache. Nicht ausgewählte Wünsche verschwinden nach 3 Monaten automatisch.")
+    st.caption("Gönn dir jeden Monat genau eine besondere Sache. Tippe einen Wunsch zum Einloggen an – mit einem erneuten Klick darauf hebst du die Wahl wieder auf.")
 
     with st.form("wishlist_form", clear_on_submit=True):
         col_name, col_price = st.columns([0.65, 0.35])
@@ -1847,7 +2088,10 @@ elif layer == "Anschaffungen":
     )
 
     if chosen_this_month:
-        st.success(f"Du hast dir für {format_month_de(curr_month)} bereits deinen Wunsch erfüllt. Im nächsten Monat werden die übrigen Wünsche wieder freigeschaltet.")
+        st.success(
+            f"Für {format_month_de(curr_month)} ist aktuell „{chosen_this_month['name']}“ eingeloggt. "
+            f"Klicke erneut auf den goldenen Eintrag, falls du deine Wahl revidieren möchtest."
+        )
 
     if not data["wishlist"]:
         st.info("Deine Wunschliste ist aktuell leer.")
@@ -1859,43 +2103,55 @@ elif layer == "Anschaffungen":
             safe_item_name = html_lib.escape(item["name"])
 
             if item.get("chosen_month") == curr_month:
-                wish_html = (
-                    f'<div class="wish-selected">'
-                    f'<div style="display:flex; justify-content:space-between; align-items:center;">'
-                    f'<span style="font-weight:700; font-size:1.08rem; color:#FFE8A3;">{safe_item_name}</span>'
-                    f'<span style="font-weight:700; color:#FFE8A3;">{price_str}</span>'
-                    f'</div>'
-                    f'<div style="font-size:0.82rem; color:#FFFFFF; margin-top:4px;">Deine Wahl für {format_month_de(curr_month)}</div>'
-                    f'</div>'
-                )
-                st.markdown(wish_html, unsafe_allow_html=True)
+                with st.columns(1)[0]:
+                    wish_html = (
+                        f'<div class="wish-selected wish-card-clickable">'
+                        f'<div style="display:flex; justify-content:space-between; align-items:center;">'
+                        f'<span class="wish-title-ellipsis" style="font-weight:700; font-size:1.05rem; color:#FFE8A3;">★ {safe_item_name}</span>'
+                        f'<span style="font-weight:700; color:#FFE8A3; white-space:nowrap;">{price_str}</span>'
+                        f'</div>'
+                        f'<div style="font-size:0.79rem; color:#FFF6D1; margin-top:6px;">'
+                        f'Eingeloggt für {format_month_de(curr_month)} • Erneut klicken zum Abwählen'
+                        f'</div>'
+                        f'</div>'
+                    )
+                    st.markdown(wish_html, unsafe_allow_html=True)
+                    if st.button("Auswahl aufheben", key=f"unbuy_{item['id']}", use_container_width=True):
+                        item["chosen_month"] = None
+                        save_data(data)
+                        st.rerun()
             elif chosen_this_month is not None:
                 wish_html = (
                     f'<div class="wish-disabled">'
                     f'<div style="display:flex; justify-content:space-between; align-items:center;">'
-                    f'<span style="font-weight:600; color:#D0E0DF;">{safe_item_name}</span>'
-                    f'<span style="color:#D0E0DF;">{price_str}</span>'
+                    f'<span class="wish-title-ellipsis" style="font-weight:600; color:#D0E0DF;">{safe_item_name}</span>'
+                    f'<span style="color:#D0E0DF; white-space:nowrap;">{price_str}</span>'
                     f'</div>'
-                    f'<div style="font-size:0.76rem; color:#B8CECC; margin-top:4px;">Wieder wählbar ab nächstem Monat (noch {days_left} Tage auf der Liste)</div>'
+                    f'<div style="font-size:0.76rem; color:#B8CECC; margin-top:6px;">'
+                    f'Pausiert für {format_month_de(curr_month)} (noch {days_left} Tage auf der Liste)'
+                    f'</div>'
                     f'</div>'
                 )
                 st.markdown(wish_html, unsafe_allow_html=True)
             else:
-                wish_html = (
-                    f'<div class="wish-active">'
-                    f'<div style="display:flex; justify-content:space-between; align-items:center;">'
-                    f'<span style="font-weight:700; color:#FFFFFF;">{safe_item_name}</span>'
-                    f'<span style="font-weight:700; color:#FFE8A3;">{price_str}</span>'
-                    f'</div>'
-                    f'<div style="font-size:0.76rem; color:#D7ECEB; margin-top:3px;">Verfällt automatisch in {days_left} Tagen</div>'
-                    f'</div>'
-                )
-                st.markdown(wish_html, unsafe_allow_html=True)
-                if st.button(f"Diesen Monat gönnen: {item['name']}", key=f"buy_{item['id']}", use_container_width=True):
-                    item["chosen_month"] = curr_month
-                    save_data(data)
-                    st.session_state["trigger_sparkle"] = True
-                    st.rerun()
+                with st.columns(1)[0]:
+                    wish_html = (
+                        f'<div class="wish-active wish-card-clickable">'
+                        f'<div style="display:flex; justify-content:space-between; align-items:center;">'
+                        f'<span class="wish-title-ellipsis" style="font-weight:700; font-size:1.02rem; color:#FFFFFF;">{safe_item_name}</span>'
+                        f'<span style="font-weight:700; color:#FFE8A3; white-space:nowrap;">{price_str}</span>'
+                        f'</div>'
+                        f'<div style="font-size:0.77rem; color:#D7ECEB; margin-top:6px;">'
+                        f'Verfällt in {days_left} Tagen • Klicken zum Auswählen'
+                        f'</div>'
+                        f'</div>'
+                    )
+                    st.markdown(wish_html, unsafe_allow_html=True)
+                    if st.button("Auswählen", key=f"buy_{item['id']}", use_container_width=True):
+                        item["chosen_month"] = curr_month
+                        save_data(data)
+                        st.session_state["trigger_sparkle"] = True
+                        st.rerun()
 
 # ==========================================
 # LAYER 4: TRAUMTAGEBUCH (3D-EDELSTEINKARTEN & KREISDIAGRAMM)
