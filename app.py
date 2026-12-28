@@ -224,8 +224,8 @@ div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo-stacked) div.stButton > 
     background: rgba(5, 34, 32, 0.94);
     border: 1.5px solid #D4AF37;
     border-radius: 14px;
-    padding: 8px 12px 4px 12px;
-    margin-bottom: 14px;
+    padding: 8px 12px 6px 12px;
+    margin-bottom: 10px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }}
 .nav-drawer-title {{
@@ -234,8 +234,14 @@ div[data-testid="stHorizontalBlock"]:has(.goodvibe-logo-stacked) div.stButton > 
     letter-spacing: 2px;
     color: #F3D078 !important;
     text-align: center;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     font-weight: 700;
+}}
+.sync-badge-ok {{
+    font-size: 0.72rem;
+    color: #A7F3D0 !important;
+    text-align: center;
+    font-weight: 600;
 }}
 
 /* Glaskarten */
@@ -415,7 +421,6 @@ div[role="dialog"] h1, div[role="dialog"] h2, div[role="dialog"] h3, div[role="d
     animation: slowSunRotateReverse 32s linear infinite;
 }}
 
-/* Saubere Zentrierung über Flexbox-Overlay statt left:50% + transform (verhindert Herauslaufen rechts) */
 .sun-overlay-layer {{
     position: absolute;
     inset: 0;
@@ -472,7 +477,6 @@ div[role="dialog"] h1, div[role="dialog"] h2, div[role="dialog"] h3, div[role="d
     box-shadow: 0 0 14px rgba(212,175,55,0.45);
 }}
 
-/* Unsichtbarer Klick-Button direkt auf der Sonne (wenn noch nicht enthüllt) */
 div[data-testid="stColumn"]:has(.sun-clickable) div.stButton,
 div[data-testid="column"]:has(.sun-clickable) div.stButton {{
     margin-top: -250px !important;
@@ -612,7 +616,6 @@ div[data-testid="column"]:has(.sun-clickable) div.stButton > button {{
     max-width: 70%;
 }}
 
-/* Unsichtbarer Klick-Overlay für an- und abwählbare Anschaffungen */
 div[data-testid="stColumn"]:has(.wish-card-clickable),
 div[data-testid="column"]:has(.wish-card-clickable) {{
     margin-bottom: 10px !important;
@@ -686,7 +689,7 @@ div[data-testid="column"]:has(.dream-card-slot) div.stButton > button {{
 
 /* Hinweisboxen */
 div[data-testid="stAlert"] {{
-    background-color: rgba(7, 46, 43, 0.82) !important;
+    background-color: rgba(7, 46, 43, 0.88) !important;
     border: 1px solid #D4AF37 !important;
     color: #FFFFFF !important;
 }}
@@ -731,7 +734,7 @@ def check_password() -> bool:
     )
     st.markdown(login_card, unsafe_allow_html=True)
 
-    secret_pwd = st.secrets.get("APP_PASSWORD", "")
+    secret_pwd = str(st.secrets.get("APP_PASSWORD", "")).strip()
     if not secret_pwd:
         st.error("Bitte hinterlege `APP_PASSWORD` in den Streamlit Secrets, um den Login zu aktivieren.")
         return False
@@ -740,7 +743,7 @@ def check_password() -> bool:
         pwd_input = st.text_input("Passwort", type="password", placeholder="Passwort eingeben...")
         submit_login = st.form_submit_button("Entsperren", use_container_width=True)
         if submit_login:
-            if hmac.compare_digest(pwd_input, str(secret_pwd)):
+            if hmac.compare_digest(pwd_input.strip(), secret_pwd):
                 st.session_state["authenticated"] = True
                 st.rerun()
             else:
@@ -751,7 +754,7 @@ if not check_password():
     st.stop()
 
 def get_cipher() -> Fernet:
-    raw_key = st.secrets.get("ENCRYPTION_KEY", "")
+    raw_key = str(st.secrets.get("ENCRYPTION_KEY", "")).strip()
     if not raw_key:
         sample_key = Fernet.generate_key().decode("utf-8")
         st.warning("Fast fertig! Bitte füge noch folgenden `ENCRYPTION_KEY` in deine Streamlit Secrets ein:")
@@ -768,7 +771,7 @@ def get_cipher() -> Fernet:
 CIPHER = get_cipher()
 
 # ==========================================
-# 4. ALLE 200 SPRÜCHE FÜR SOPHIE
+# 4. ALLE 200 SPRÜCHE FÜR SOPHIE + ZUFALLS-LOGIK PRO TAG
 # ==========================================
 QUOTES = [
     "Mut heißt nicht, keine Angst zu haben - sondern es trotzdem zu versuchen und sich danach selbst zuzunicken.",
@@ -973,8 +976,25 @@ QUOTES = [
     "Für dich, liebe Sophie: Mögen dir Glück, Mut und Humor niemals ausgehen - heute, morgen und immer."
 ]
 
+def get_daily_random_quote(d: date = None) -> tuple[int, str]:
+    """Liefert für jeden Kalendertag einen zufällig gemischten Spruch (ohne Dopplungen
+    innerhalb von 200 Tagen) – komplett unabhängig davon, ob Streamlit zwischendurch schläft."""
+    if d is None:
+        d = get_today()
+    epoch = date(2026, 1, 1)
+    day_offset = (d - epoch).days
+    cycle_number = day_offset // len(QUOTES)
+    day_in_cycle = day_offset % len(QUOTES)
+
+    indices = list(range(len(QUOTES)))
+    rng = random.Random(f"GoodVibe-Sophie-RandomCycle-{cycle_number}")
+    rng.shuffle(indices)
+
+    chosen_idx = indices[day_in_cycle]
+    return chosen_idx + 1, QUOTES[chosen_idx]
+
 # ==========================================
-# 5. VERSCHLÜSSELTE DATENSPEICHERUNG (GITHUB + LOKAL)
+# 5. DAUERHAFTE GITHUB-CLOUD-SPEICHERUNG (ÜBERSTEHT STREAMLIT-SCHLAFMODUS)
 # ==========================================
 DATA_FILE = "goodvibe_data.enc"
 
@@ -982,7 +1002,6 @@ DEFAULT_DATA = {
     "todos": [],
     "journal": {},
     "quote_state": {
-        "current_index": -1,
         "last_revealed_date": ""
     },
     "dog": {
@@ -999,7 +1018,7 @@ def ensure_schema(data: dict) -> dict:
         if k not in data:
             data[k] = json.loads(json.dumps(v))
     if "quote_state" not in data or not isinstance(data["quote_state"], dict):
-        data["quote_state"] = {"current_index": -1, "last_revealed_date": ""}
+        data["quote_state"] = {"last_revealed_date": ""}
     return data
 
 def encrypt_payload(data: dict) -> str:
@@ -1010,31 +1029,166 @@ def decrypt_payload(token_str: str) -> dict:
     decrypted_bytes = CIPHER.decrypt(token_str.strip().encode("utf-8"))
     return json.loads(decrypted_bytes.decode("utf-8"))
 
-def load_data() -> dict:
-    if "GITHUB_TOKEN" in st.secrets and "GITHUB_REPO" in st.secrets:
-        token = st.secrets["GITHUB_TOKEN"]
-        repo = st.secrets["GITHUB_REPO"]
-        url = f"https://api.github.com/repos/{repo}/contents/{DATA_FILE}"
-        headers = {"Authorization": f"token {token}", "Accept": "application/vnd.github.v3+json"}
-        try:
-            r = requests.get(url, headers=headers, timeout=8)
-            if r.status_code == 200:
-                encrypted_str = base64.b64decode(r.json()["content"]).decode("utf-8")
-                st.session_state["gh_sha"] = r.json()["sha"]
-                return ensure_schema(decrypt_payload(encrypted_str))
-        except InvalidToken:
-            st.error("Entschlüsselungsfehler: Der `ENCRYPTION_KEY` passt nicht zur gespeicherten Datei `goodvibe_data.enc`.")
-            st.stop()
-        except Exception:
-            pass
+def get_gh_headers(token: str) -> dict:
+    return {
+        "Authorization": f"Bearer {token.strip()}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Cache-Control": "no-cache"
+    }
 
+def resolve_github_config() -> tuple[str, str, str]:
+    """Liest und bereinigt GITHUB_TOKEN & GITHUB_REPO aus den Streamlit Secrets.
+    Ergänzt sogar automatisch den GitHub-Benutzernamen, falls nur der Repo-Name eingetragen wurde."""
+    token = str(st.secrets.get("GITHUB_TOKEN", "")).strip()
+    raw_repo = str(st.secrets.get("GITHUB_REPO", "")).strip()
+
+    if not token:
+        return "", "", "In deinen Streamlit Secrets fehlt `GITHUB_TOKEN`."
+    if not raw_repo or "DEIN_GITHUB_NAME" in raw_repo or "DEIN_REPO_NAME" in raw_repo:
+        return token, "", (
+            "In deinen Streamlit Secrets steht bei `GITHUB_REPO` noch der Platzhalter. "
+            "Bitte trage dort deinen echten GitHub-Namen und Repository-Namen ein (z. B. `GITHUB_REPO = \"DeinName/GoodVibe\"`)."
+        )
+
+    cleaned = raw_repo
+    for prefix in ("https://github.com/", "http://github.com/", "github.com/"):
+        if cleaned.lower().startswith(prefix):
+            cleaned = cleaned[len(prefix):]
+    if cleaned.endswith(".git"):
+        cleaned = cleaned[:-4]
+    cleaned = cleaned.strip().strip("/")
+    parts = [p.strip() for p in cleaned.split("/") if p.strip()]
+
+    if len(parts) >= 2:
+        return token, f"{parts[0]}/{parts[1]}", ""
+
+    # Falls nur der Projektname ohne Benutzername eingetragen wurde -> Benutzername über Token ermitteln
+    if len(parts) == 1:
+        if "cached_gh_owner" not in st.session_state:
+            try:
+                r_user = requests.get("https://api.github.com/user", headers=get_gh_headers(token), timeout=8)
+                if r_user.status_code == 200:
+                    st.session_state["cached_gh_owner"] = r_user.json().get("login", "")
+            except Exception:
+                pass
+        owner = st.session_state.get("cached_gh_owner", "")
+        if owner:
+            return token, f"{owner}/{parts[0]}", ""
+
+    return token, cleaned, (
+        f"`GITHUB_REPO = \"{raw_repo}\"` hat noch nicht das Format `Benutzername/RepositoryName`."
+    )
+
+def push_encrypted_to_github(token: str, repo: str, encrypted_str: str) -> tuple[bool, str]:
+    url = f"https://api.github.com/repos/{repo}/contents/{DATA_FILE}"
+    headers = get_gh_headers(token)
+    encoded = base64.b64encode(encrypted_str.encode("utf-8")).decode("utf-8")
+
+    for attempt in range(2):
+        sha = None
+        try:
+            r_meta = requests.get(url, headers=headers, params={"t": int(time.time() * 1000)}, timeout=10)
+            if r_meta.status_code == 200:
+                sha = r_meta.json().get("sha")
+            elif r_meta.status_code == 401:
+                return False, "Dein `GITHUB_TOKEN` ist ungültig oder abgelaufen (HTTP 401)."
+        except Exception as e:
+            return False, f"Netzwerkfehler beim Verbinden mit GitHub: {e}"
+
+        payload = {
+            "message": f"Sync encrypted GoodVibe data ({get_today_str()})",
+            "content": encoded
+        }
+        if sha:
+            payload["sha"] = sha
+
+        try:
+            r_put = requests.put(url, headers=headers, json=payload, timeout=12)
+            if r_put.status_code in (200, 201):
+                new_sha = r_put.json().get("content", {}).get("sha")
+                if new_sha:
+                    st.session_state["gh_sha"] = new_sha
+                return True, ""
+            if r_put.status_code == 409 and attempt == 0:
+                continue
+            if r_put.status_code in (403, 404):
+                return False, (
+                    f"GitHub hat das Speichern in `{repo}` abgelehnt (HTTP {r_put.status_code}). "
+                    "Bitte prüfe zwei Punkte: 1) Stimmt `GITHUB_REPO` in den Streamlit Secrets exakt? "
+                    "2) Ist genau dieses Repository in deinem GitHub-Token freigegeben und steht dort **Contents** auf **Read and write**?"
+                )
+            return False, f"GitHub-Speicherfehler (HTTP {r_put.status_code}): {r_put.text[:160]}"
+        except Exception as e:
+            return False, f"Verbindungsfehler beim Speichern auf GitHub: {e}"
+
+    return False, "Konflikt beim Speichern auf GitHub (HTTP 409). Bitte versuche es erneut."
+
+def load_data() -> dict:
+    token, repo, cfg_err = resolve_github_config()
+    if cfg_err:
+        st.session_state["sync_status"] = ("error", cfg_err)
+    elif token and repo:
+        url = f"https://api.github.com/repos/{repo}/contents/{DATA_FILE}"
+        headers = get_gh_headers(token)
+        try:
+            r = requests.get(url, headers=headers, params={"t": int(time.time() * 1000)}, timeout=10)
+            if r.status_code == 200:
+                resp_json = r.json()
+                st.session_state["gh_sha"] = resp_json.get("sha")
+                content_b64 = resp_json.get("content", "")
+                if content_b64:
+                    encrypted_str = base64.b64decode(content_b64).decode("utf-8")
+                else:
+                    raw_headers = dict(headers)
+                    raw_headers["Accept"] = "application/vnd.github.raw"
+                    encrypted_str = requests.get(url, headers=raw_headers, timeout=10).text
+                loaded = ensure_schema(decrypt_payload(encrypted_str))
+                st.session_state["sync_status"] = ("ok", f"Cloud-Speicher aktiv ({repo})")
+                return loaded
+
+            elif r.status_code == 404:
+                # Prüfen, ob das Repo erreichbar ist und Datei erstmalig angelegt werden kann
+                r_repo = requests.get(f"https://api.github.com/repos/{repo}", headers=headers, timeout=8)
+                if r_repo.status_code == 200:
+                    init_data = json.loads(json.dumps(DEFAULT_DATA))
+                    # Lokale Daten übernehmen, falls im aktuellen Container noch welche liegen
+                    if os.path.exists(DATA_FILE):
+                        try:
+                            with open(DATA_FILE, "r", encoding="utf-8") as f:
+                                init_data = ensure_schema(decrypt_payload(f.read()))
+                        except Exception:
+                            pass
+                    ok, push_err = push_encrypted_to_github(token, repo, encrypt_payload(init_data))
+                    if ok:
+                        st.session_state["sync_status"] = ("ok", f"Cloud-Speicher verbunden ({repo})")
+                        return init_data
+                    else:
+                        st.session_state["sync_status"] = ("error", push_err)
+                        return init_data
+                elif r_repo.status_code == 401:
+                    st.session_state["sync_status"] = ("error", "Dein `GITHUB_TOKEN` in den Streamlit Secrets ist ungültig oder abgelaufen.")
+                else:
+                    st.session_state["sync_status"] = (
+                        "error",
+                        f"Repository `{repo}` nicht gefunden oder im GitHub-Token nicht freigegeben. "
+                        "Bitte prüfe `GITHUB_REPO` in den Streamlit Secrets sowie die Repository-Auswahl deines Tokens auf GitHub."
+                    )
+            elif r.status_code == 401:
+                st.session_state["sync_status"] = ("error", "Dein `GITHUB_TOKEN` in den Streamlit Secrets ist ungültig oder abgelaufen.")
+            else:
+                st.session_state["sync_status"] = ("error", f"GitHub-Abruf fehlgeschlagen (HTTP {r.status_code}).")
+        except InvalidToken:
+            st.error("Entschlüsselungsfehler: Der `ENCRYPTION_KEY` in den Secrets passt nicht zur gespeicherten Datei `goodvibe_data.enc` auf GitHub.")
+            st.stop()
+        except Exception as e:
+            st.session_state["sync_status"] = ("error", f"GitHub-Verbindung fehlgeschlagen: {e}")
+
+    # Lokaler Fallback nur als Notanker innerhalb derselben Sitzung
     if os.path.exists(DATA_FILE):
         try:
             with open(DATA_FILE, "r", encoding="utf-8") as f:
                 return ensure_schema(decrypt_payload(f.read()))
-        except InvalidToken:
-            st.error("Entschlüsselungsfehler bei lokaler Datei `goodvibe_data.enc`.")
-            st.stop()
         except Exception:
             pass
 
@@ -1050,32 +1204,16 @@ def save_data(data: dict):
     except Exception:
         pass
 
-    if "GITHUB_TOKEN" in st.secrets and "GITHUB_REPO" in st.secrets:
-        token = st.secrets["GITHUB_TOKEN"]
-        repo = st.secrets["GITHUB_REPO"]
-        url = f"https://api.github.com/repos/{repo}/contents/{DATA_FILE}"
-        headers = {"Authorization": f"token {token}", "Accept": "application/vnd.github.v3+json"}
-        encoded = base64.b64encode(encrypted_str.encode("utf-8")).decode("utf-8")
-        payload = {
-            "message": f"Sync encrypted GoodVibe state ({get_today_str()})",
-            "content": encoded
-        }
-        sha = st.session_state.get("gh_sha")
-        if not sha:
-            try:
-                r_get = requests.get(url, headers=headers, timeout=5)
-                if r_get.status_code == 200:
-                    sha = r_get.json().get("sha")
-            except Exception:
-                pass
-        if sha:
-            payload["sha"] = sha
-        try:
-            r_put = requests.put(url, headers=headers, json=payload, timeout=8)
-            if r_put.status_code in (200, 201):
-                st.session_state["gh_sha"] = r_put.json()["content"]["sha"]
-        except Exception:
-            pass
+    token, repo, cfg_err = resolve_github_config()
+    if cfg_err:
+        st.session_state["sync_status"] = ("error", cfg_err)
+        return
+
+    ok, err_msg = push_encrypted_to_github(token, repo, encrypted_str)
+    if ok:
+        st.session_state["sync_status"] = ("ok", f"Cloud-Speicher aktiv ({repo})")
+    else:
+        st.session_state["sync_status"] = ("error", err_msg)
 
 if "app_data" not in st.session_state:
     st.session_state["app_data"] = load_data()
@@ -1188,7 +1326,7 @@ if st.session_state.get("trigger_sparkle"):
 # ==========================================
 # 7. HILFSFUNKTIONEN: SONNE, 3D-TRAUMKARTEN & KREISDIAGRAMM
 # ==========================================
-def build_rising_sun_html(revealed_today: bool, quote_num: int, quote_text: str, flash: bool) -> str:
+def build_rising_sun_html(revealed_today: bool, quote_text: str, flash: bool) -> str:
     flash_cls = "sun-flash-active" if flash else ""
     clickable_cls = "" if revealed_today else "sun-clickable"
 
@@ -1228,7 +1366,7 @@ def build_rising_sun_html(revealed_today: bool, quote_num: int, quote_text: str,
         inner_overlay = (
             f'<div class="sun-overlay-layer">'
             f'<div class="sun-quote-box">'
-            f'<div class="sun-quote-num">Spruch #{quote_num}</div>'
+            f'<div class="sun-quote-num">Spruch des Tages</div>'
             f'<p class="sun-quote-body" style="font-size:{f_size}; line-height:{l_height};">„{escaped_q}“</p>'
             f'</div>'
             f'</div>'
@@ -1509,7 +1647,7 @@ def build_dream_pie_chart_html(dreams: list) -> str:
         f'<circle cx="100" cy="100" r="82" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.6"/>'
         f'{"".join(slices_svg)}'
         f'<circle cx="100" cy="100" r="34" fill="#073633" stroke="#D4AF37" stroke-width="2"/>'
-        f'<text x="100" y="104" text-anchor="middle" fill="#FFE8A3" font-size="13" font-weight="700" font-family="Quicksand, sans-serif">100%</text>'
+        f'<text x="100" y="105" text-anchor="middle" fill="#FFE8A3" font-size="15" font-weight="700" font-family="Quicksand, sans-serif">{total}</text>'
         f'</svg>'
         f'<div style="flex:1; min-width:185px;">{"".join(legend_rows)}</div>'
         f'</div>'
@@ -1534,9 +1672,15 @@ with col_menu_btn:
         st.session_state["nav_menu_open"] = not st.session_state["nav_menu_open"]
         st.rerun()
 
+# Wichtige Diagnose-Meldung einblenden, falls GitHub-Secrets noch nicht greifen
+sync_state, sync_msg = st.session_state.get("sync_status", ("", ""))
+if sync_state == "error":
+    st.error(f"Hinweis zur dauerhaften Speicherung: {sync_msg}")
+
 if st.session_state["nav_menu_open"]:
+    badge_markup = f'<div class="sync-badge-ok">✓ {html_lib.escape(sync_msg)}</div>' if sync_state == "ok" else ""
     st.markdown(
-        '<div class="nav-drawer-box"><div class="nav-drawer-title">Layer auswählen</div></div>',
+        f'<div class="nav-drawer-box"><div class="nav-drawer-title">Layer auswählen</div>{badge_markup}</div>',
         unsafe_allow_html=True
     )
     for layer_name in ALL_LAYERS:
@@ -1551,19 +1695,18 @@ if st.session_state["nav_menu_open"]:
 layer = st.session_state["active_layer"]
 
 # ==========================================
-# LAYER 1: START (HALBIERTE GOLDENE SONNE & AUFGABEN)
+# LAYER 1: START (ZUFÄLLIGER TÄGLICHER SPRUCH IN DER SONNE & AUFGABEN)
 # ==========================================
 if layer == "Start":
     today_str = get_today_str()
     q_state = data["quote_state"]
-    revealed_today = (q_state.get("last_revealed_date") == today_str and q_state.get("current_index", -1) >= 0)
+    _, daily_quote_text = get_daily_random_quote()
+    revealed_today = (q_state.get("last_revealed_date") == today_str)
     just_flashed = st.session_state.pop("sun_flash", False)
 
-    curr_idx = q_state.get("current_index", -1) % len(QUOTES) if q_state.get("current_index", -1) >= 0 else 0
     sun_html = build_rising_sun_html(
         revealed_today=revealed_today,
-        quote_num=curr_idx + 1,
-        quote_text=QUOTES[curr_idx],
+        quote_text=daily_quote_text,
         flash=just_flashed
     )
 
@@ -1571,8 +1714,6 @@ if layer == "Start":
         st.markdown(sun_html, unsafe_allow_html=True)
         if not revealed_today:
             if st.button("Spruch des Tages enthüllen", key="reveal_sun_btn", use_container_width=True):
-                next_idx = (q_state.get("current_index", -1) + 1) % len(QUOTES)
-                data["quote_state"]["current_index"] = next_idx
                 data["quote_state"]["last_revealed_date"] = today_str
                 save_data(data)
                 st.session_state["sun_flash"] = True
@@ -1582,10 +1723,10 @@ if layer == "Start":
 
     with st.expander("Neue Aufgabe mit Teilaufgaben hinzufügen", expanded=False):
         with st.form("add_todo_form", clear_on_submit=True):
-            task_title = st.text_input("Hauptaufgabe", placeholder="z. B. Weihnachtsgeschenke einpacken")
+            task_title = st.text_input("Hauptaufgabe", placeholder="z. B. Wocheneinkauf planen")
             subtasks_raw = st.text_area(
                 "Teilaufgaben (optional – eine pro Zeile)",
-                placeholder="Geschenkpapier besorgen\nSchleifenband schneiden\nKarten schreiben",
+                placeholder="Obst & Gemüse\nHafermilch\nBlumen mitbringen",
                 height=90
             )
             submitted = st.form_submit_button("Zur Liste hinzufügen")
@@ -1743,7 +1884,6 @@ body {{
 .dog-bounce {{ animation: happyBounce 0.55s infinite ease-in-out; }}
 .bone-anim {{ animation: munchBone 0.42s infinite ease-in-out; transform-origin: center; }}
 
-/* Alle Tricks nach dem Knochen laufen exakt 2-mal (iteration-count: 2) */
 .dog-backflip {{ transform-origin: 102px 68px; animation: backflipAnim 1.4s ease-in-out 2 forwards; }}
 .dog-chase {{ transform-origin: 102px 72px; animation: spinTail 1.25s linear 2 forwards; }}
 .dog-sideroll {{ transform-origin: 102px 74px; animation: sideRollAnim 1.8s ease-in-out 2 forwards; }}
@@ -1767,7 +1907,6 @@ const mode = "{dog_mode}";
 const trick = "{trick_choice}";
 const recStreak = {rec_streak};
 
-// Exakte Dauer für 2 Wiederholungen (2 * Einzelanimation in ms)
 const trickTwoCycleMs = {{
     "backflip": 2800,
     "chase": 2500,
@@ -1795,7 +1934,6 @@ function getBernesePuppySVG(state) {{
     let mouth = '<path d="M 119 57 Q 124 62 129 57" stroke="#1E2022" stroke-width="1.8" fill="none"/><path d="M 122 59 Q 124 66 127 59" fill="#FF8598"/>';
 
     if (state === "normal") {{
-        // Ruhige, normale Ausgangsposition
         bodyClass = "";
         tailClass = "tail-calm";
     }} else if (state === "excited") {{
